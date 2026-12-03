@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);font-size:15px;line-height:1.6;letter-spacing:-.01em;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);font-size:15px;line-height:1.6;letter-spacing:-.01em;min-height:100vh;display:flex;flex-direction:column;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 img{max-width:100%;display:block}
@@ -241,21 +241,21 @@ main{flex:1;display:flex;flex-direction:column}
 .rank{display:grid;gap:10px}
 .rk{display:grid;grid-template-columns:40px minmax(0,1fr) 200px;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:14px;background:#fff}
 .rk.top3{background:var(--paper)}
-.rk .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--line2);color:var(--ink);font-size:15px}
-.rk.top3 .n{background:var(--navy);color:#fff}
+.rk>.n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--line2);color:var(--ink);font-size:15px}
+.rk.top3>.n{background:var(--navy);color:#fff}
 .rk h4{margin:0;color:var(--ink);font-size:15.5px}
 .rk h4 small{font-weight:600;color:var(--muted);font-size:13px;margin-left:6px}
 .rk p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
-.rk .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tag{white-space:nowrap;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ivory);color:var(--gold);border:1px solid var(--line)}
+.rk .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tag{display:inline-block;line-height:1.5;white-space:nowrap;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ivory);color:var(--gold);border:1px solid var(--line)}
 .tag.b{background:#eef6fb;color:var(--blue2);border-color:#d5e8f4}
-.tag.n{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag.dk{background:var(--navy);color:#fff;border-color:var(--navy)}
 .rk .fit{padding:0}
 
 /* quotes (univ concerns) */
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .qt{border:1px solid var(--line2);border-radius:18px;padding:22px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
-.qt .rk-n{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.08em}
+.qt .rk-n{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.08em}.qt .qa{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:-4px;font-size:14px;font-weight:700;color:var(--ink)}.qt .qa em{font-style:normal;white-space:nowrap;font-size:13px;color:var(--risk);background:#fbe9e9;padding:2px 9px;border-radius:99px}
 .qt blockquote{margin:0;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:17.5px;line-height:1.55;letter-spacing:-.02em}
 .qt blockquote:before{content:"\201C";color:var(--gold);margin-right:2px}
 .qt blockquote:after{content:"\201D";color:var(--gold);margin-left:2px}
@@ -267,7 +267,7 @@ main{flex:1;display:flex;flex-direction:column}
 .curri th,.curri td{padding:13px 16px;text-align:left;font-size:14px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
 .curri tr:last-child td{border-bottom:0}
 .curri th{font-size:12px;color:var(--gold2);font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.05)}
-.curri td:first-child{font-family:var(--serif);color:var(--gold2);white-space:nowrap;width:76px}
+.curri td:first-child{font-family:var(--serif);color:var(--gold2);white-space:nowrap;width:92px}.curri .ck{display:block;width:max-content;margin-top:6px;font-style:normal;font-family:var(--sans);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6)}.curri .ck.on{background:var(--gold);border-color:var(--gold);color:#fff}.curri-note{margin:14px 0 0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.72)}.curri-note b{color:var(--gold2)}
 .curri td b{color:#fff;display:block}
 .curri td span{color:rgba(255,255,255,.65);font-size:13px}
 
@@ -371,7 +371,7 @@ a.tp:hover{border-color:var(--gold);transform:translateY(-2px)}
   .svc-grid,.quotes,.topics,.picks{grid-template-columns:1fr}
   .feature-cols{grid-template-columns:1fr}
   .rk{grid-template-columns:36px minmax(0,1fr);gap:12px}
-  .rk .n{width:36px;height:36px}
+  .rk>.n{width:36px;height:36px}
   .rk .fit{grid-column:2}
   .road{grid-template-columns:1fr}
   .road .rd{border-left:0!important}
@@ -598,13 +598,13 @@ var TOPICS = {
 };
 
 var U_PROG = {
-  OC:{ name:"온라인 취업캠프", sub:"4~8주 · 실시간 온라인 다회차 과정", cat:"교육", long:true, link:LINK.lecture,
+  OC:{ name:"온라인 취업캠프", sub:"3~7회차 · 실시간 온라인 지속형 과정", cat:"교육", long:true, link:LINK.lecture,
        desc:"시간 · 장소 제약 없이 재학생과 졸업생이 함께 참여하는 실시간 온라인 캠프입니다. 채용 트렌드부터 직무 · 기업 분석, 지원서, 면접, LinkedIn 프로필까지 회차별로 완성하고 과제 피드백과 사전 · 사후 진단으로 성과를 확인합니다.",
        feats:["실시간 온라인 강의 + 회차별 실습 과제","조별 코칭과 1:1 피드백","사전 · 사후 진단 리포트 제공","재학생 · 졸업생 · 분산 캠퍼스 동시 운영"] },
   CP:{ name:"집중형 취업캠프", sub:"1~3일 · 합숙 / 비합숙 집중 과정", cat:"교육", long:true, link:LINK.lecture,
        desc:"짧은 기간에 직무 탐색, 지원서 작성, 모의면접, LinkedIn 프로필 구축까지 한 번에 완성하는 몰입형 캠프입니다.",
        feats:["합숙 · 비합숙형 선택 운영","조별 코칭과 1:1 피드백","실전 모의면접","사전 · 사후 진단 리포트"] },
-  MJ:{ name:"학과별 특화교육", sub:"학기 단위 · 전공 연계 다회차 과정", cat:"교육", long:true, link:LINK.lecture,
+  MJ:{ name:"학과별 특화교육", sub:"3~7회차 · 전공 연계 학기 과정", cat:"교육", long:true, link:LINK.lecture,
        desc:"전공과 연계된 산업 · 기업 · 직무 분석으로 학과 특성에 맞는 현실적인 취업 전략을 제시합니다.",
        feats:["전공 연계 직무 · 기업 분석","학과 맞춤 지원서 · 면접 전략","현직자 · 글로벌 멘토 연계","학과별 성과 리포트"] },
   LS:{ name:"주제별 취업 특강", sub:"1~3회 · 대상 · 학년별 맞춤 특강", cat:"교육", long:false, link:LINK.lecture,
@@ -1054,22 +1054,24 @@ function buildUniv(){
   var topAreas = U_AREA_ORDER.slice().sort(function(a,b){ return A[b]-A[a] || U_AREA_ORDER.indexOf(a)-U_AREA_ORDER.indexOf(b); }).slice(0,3);
 
   // 커리큘럼
-  var periodOpt = chosen(U_Q.filter(function(q){return q.id==="period";})[0])[0];
-  var n = primary==="CP" ? 4 : Math.max(4, (periodOpt&&periodOpt.n)||6);
-  var areasForCurri = U_AREA_ORDER.filter(function(k){ return k!=="motiv" && A[k]>=30; });
-  ["trend","career","corp","resume","interview","global","exp"].forEach(function(k){ if(areasForCurri.length < n-1 && areasForCurri.indexOf(k)<0) areasForCurri.push(k); });
-  areasForCurri = U_AREA_ORDER.filter(function(k){ return areasForCurri.indexOf(k)>-1; }).slice(0, n-1);
+  // 최대 7회차: 고민 영역 6개(점수 낮은 1개 제외) + 성과 정리 1회차
+  var pool = U_AREA_ORDER.filter(function(k){ return k!=="motiv"; });
+  var drop = pool.slice().sort(function(a,b){ return A[a]-A[b]; })[0];
+  var areasForCurri = pool.filter(function(k){ return k!==drop; });
+  var core = topAreas.filter(function(k){ return areasForCurri.indexOf(k)>-1; });
+  areasForCurri.slice().sort(function(a,b){return A[b]-A[a];}).forEach(function(k){ if(core.length<2 && core.indexOf(k)<0) core.push(k); });
   var used = {};
-  function topicFor(k, skip){ var list=TOPICS[k]||[]; for(var i=0;i<list.length;i++){ if(!used[list[i][0]]){ if(skip){skip--;continue;} used[list[i][0]]=1; return list[i]; } } return list[0]; }
-  var unit = primary==="CP" ? "세션" : primary==="MJ" ? "회차" : "주차";
+  function topicFor(k){ var list=TOPICS[k]||[]; for(var i=0;i<list.length;i++){ if(!used[list[i][0]]){ used[list[i][0]]=1; return list[i]; } } return list[0]; }
   var rows = areasForCurri.map(function(k,i){
     var t = topicFor(k);
     var how = {trend:"강의 · 트렌드 리포트",career:"직무 탐색 워크숍",corp:"기업분석 실습 · 과제",exp:"경력 로드맵 설계",resume:"작성 실습 · 첨삭",interview:"모의면접 · 피드백",global:"LinkedIn 프로필 실습"}[k];
-    return [ (i+1)+unit, U_AREAS[k].label, t[0], how ];
+    return [ (i+1)+"회차", U_AREAS[k].label, t[0], how, core.indexOf(k)>-1 ];
   });
-  rows.push([ n+unit, "성과 정리", "1:1 피드백 · 사후 진단 리포트", "개인별 결과 리포트" ]);
+  rows.push([ (rows.length+1)+"회차", "성과 정리", "1:1 피드백 · 사후 진단 리포트", "개인별 결과 리포트", true ]);
+  var coreN = rows.filter(function(r){return r[4];}).length;
   var curri = '<table class="curri"><thead><tr><th>회차</th><th>주제</th><th>연계 특강</th></tr></thead><tbody>'+
-    rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td><b>'+esc(r[1])+'</b><span>'+esc(r[3])+'</span></td><td><span>'+esc(r[2])+'</span></td></tr>'; }).join("")+'</tbody></table>';
+    rows.map(function(r){ return '<tr><td>'+r[0]+'<em class="ck'+(r[4]?' on':'')+'">'+(r[4]?'핵심':'확장')+'</em></td><td><b>'+esc(r[1])+'</b><span>'+esc(r[3])+'</span></td><td><span>'+esc(r[2])+'</span></td></tr>'; }).join("")+'</tbody></table>'+
+    '<p class="curri-note"><b>3~7회차 운영을 권장합니다.</b> 핵심 '+coreN+'개 회차만 압축해 운영할 수도 있고, 7회차 전체로 운영하면 학기 내내 이어지는 지속형 과정이 됩니다. 회차와 일정은 대학 상황에 맞춰 조정할 수 있습니다.</p>';
 
   // 추천 특강 주제 (상위 고민 영역 → 홈페이지 특강 주제)
   used = {};
@@ -1084,7 +1086,7 @@ function buildUniv(){
   // 고민 TOP3
   var quotes = '<div class="quotes">'+topAreas.map(function(k,i){
     var t = TOPICS[k][0];
-    return '<div class="qt"><span class="rk-n">CONCERN 0'+(i+1)+' · '+esc(U_AREAS[k].label)+' '+A[k]+'점</span><blockquote>'+esc(U_AREAS[k].quote)+'</blockquote><p>'+esc(U_AREAS[k].insight)+'</p><div class="to">추천 교육 &rarr; '+esc(t[0])+'</div></div>';
+    return '<div class="qt"><span class="rk-n">CONCERN 0'+(i+1)+'</span><div class="qa"><span>'+esc(U_AREAS[k].label)+'</span><em>'+A[k]+'점</em></div><blockquote>'+esc(U_AREAS[k].quote)+'</blockquote><p>'+esc(U_AREAS[k].insight)+'</p><div class="to">추천 교육 &rarr; '+esc(t[0])+'</div></div>';
   }).join("")+'</div>';
 
   var pp = U_PROG[primary];
@@ -1095,12 +1097,12 @@ function buildUniv(){
     '<div class="feature-cols"><div class="fbox"><h4>프로그램 특징</h4><ul>'+pp.feats.map(function(f){return '<li>'+esc(f)+'</li>';}).join("")+'</ul></div>'+
     '<div class="fbox"><h4>기대 효과</h4><ul><li>학생 핵심 고민('+topAreas.map(function(k){return U_AREAS[k].label;}).join(", ")+') 단계별 해소</li><li>회차별 과제 · 피드백으로 실제 지원서 · 면접 역량 완성</li><li>사전 · 사후 진단으로 교육 성과를 정량 보고</li></ul></div></div>'+
     curri+
-    '<div class="acts"><a class="btn btn-gold js-inquiry" href="'+CONTACT.inquiry+'" target="_blank" rel="noopener">이 프로그램 문의하기 <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="'+pp.link+'" target="_blank" rel="noopener">프로그램 자세히 보기</a></div></div>';
+    '<div class="acts"><a class="btn btn-gold js-inquiry" href="'+CONTACT.inquiry+'" target="_blank" rel="noopener">이 프로그램 문의하기 <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="'+pp.link+'" target="_blank" rel="noopener">더 많은 프로그램 보기</a></div></div>';
 
   // 전체 추천 프로그램
   var rank = '<div class="rank">'+ranked.map(function(k,i){
     var p=U_PROG[k];
-    return '<div class="rk'+(i<3?' top3':'')+'"><div class="n">'+(i+1)+'</div><div><h4>'+esc(p.name)+'<small>'+esc(p.sub)+'</small></h4><p>'+esc(p.desc)+'</p><div class="tags"><span class="tag b">'+p.cat+'</span>'+(p.long?'<span class="tag">장기 프로그램</span>':'')+(k===primary?'<span class="tag n">최우선</span>':'')+'</div></div>'+fitHTML(score[k])+'</div>';
+    return '<div class="rk'+(i<3?' top3':'')+'"><div class="n">'+(i+1)+'</div><div><h4>'+esc(p.name)+'<small>'+esc(p.sub)+'</small></h4><p>'+esc(p.desc)+'</p><div class="tags"><span class="tag b">'+p.cat+'</span>'+(p.long?'<span class="tag">장기 프로그램</span>':'')+(k===primary?'<span class="tag dk">최우선</span>':'')+'</div></div>'+fitHTML(score[k])+'</div>';
   }).join("")+'</div>';
 
   // 로드맵
@@ -1186,7 +1188,7 @@ function buildCorp(){
 
   var rank = '<div class="rank">'+sol.map(function(k,i){
     var p = Math.round(S.raw[k]/(S.max[k]||1)*100);
-    return '<div class="rk'+(i<3?' top3':'')+'"><div class="n">'+(i+1)+'</div><div><h4>'+esc(SOL[k].name)+'<small>'+esc(SOL[k].short)+'</small></h4><p>'+esc(SOL[k].desc)+'</p><div class="tags">'+(i<3?'<span class="tag n">우선 추천</span>':'')+'<span class="tag b">점수 '+S.raw[k]+'</span></div></div>'+fitHTML(p)+'</div>';
+    return '<div class="rk'+(i<3?' top3':'')+'"><div class="n">'+(i+1)+'</div><div><h4>'+esc(SOL[k].name)+'<small>'+esc(SOL[k].short)+'</small></h4><p>'+esc(SOL[k].desc)+'</p><div class="tags">'+(i<3?'<span class="tag dk">우선 추천</span>':'')+'<span class="tag b">점수 '+S.raw[k]+'</span></div></div>'+fitHTML(p)+'</div>';
   }).join("")+'</div><div class="callout" style="margin-top:16px"><b>권장 조합</b> — '+esc(combo)+'</div>';
 
   var phase = {
