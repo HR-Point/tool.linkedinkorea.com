@@ -1,1360 +1,1268 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>채용문제 진단 및 분석 리포트</title>
-  <meta name="description" content="채용담당자가 질문에 답하면 현재 채용 문제를 진단하고 LinkedIn 솔루션, 서치펌 매핑서비스, LinkedIn 기업Page 운영대행까지 함께 추천하는 자가진단 리포트입니다." />
-  <style>
-    :root{
-      --bg:#0b0f14;
-      --card:#111827;
-      --line:#1f2937;
-      --text:#e5e7eb;
-      --muted:#9ca3af;
-      --soft:#ffffff10;
-      --shadow:0 18px 45px #00000050;
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HR Point | 대학·기업 LinkedIn 진단 리포트</title>
+<meta name="description" content="대학은 학생들의 취업 고민과 필요한 교육을, 기업은 채용 병목과 LinkedIn 솔루션·교육·컨설팅·브랜딩 운영대행을 진단하는 HR Point 무료 진단 리포트입니다." />
+<meta name="theme-color" content="#0b1b2e" />
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAAE+CAYAAAAUOHwwAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADX2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI0LTA3LTA3PC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkV4dElkPmEzY2Y3ODQzLWY3MGMtNDFlYy1hYmFhLWIxOGZhYWYxNGZhNzwvQXR0cmliOkV4dElkPgogICAgIDxBdHRyaWI6RmJJZD41MjUyNjU5MTQxNzk1ODA8L0F0dHJpYjpGYklkPgogICAgIDxBdHRyaWI6VG91Y2hUeXBlPjI8L0F0dHJpYjpUb3VjaFR5cGU+CiAgICA8L3JkZjpsaT4KICAgPC9yZGY6U2VxPgogIDwvQXR0cmliOkFkcz4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6dGl0bGU+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz5ocnBvaW50IOuhnOqzoCAtIDE8L3JkZjpsaT4KICAgPC9yZGY6QWx0PgogIDwvZGM6dGl0bGU+CiA8L3JkZjpEZXNjcmlwdGlvbj4KPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KPD94cGFja2V0IGVuZD0ncic/Ppsaj/AAACAASURBVHic7Z17lCTXXd+rH7PT3VU9uyvJKDZR8JPYIsZKkITllbSzkrxShISRhSDBSkwiA8f5AziOfTDkwbGDkLza6aqZleSAjI0Rx2BzDCY+HDhACJJt7WO6qmfXkhJjg238DDlYQivtWtPzyO937+9W18zOWrvTdau7634/5/x0a3pH3V1Vtz5z39fzw/hUECXrfpiscYpAIBDli1j8Fv8DpW0P4kMgEOUPiA+BQDgXEB8CgXAuID4EAuFcQHwIBMK5gPgQCIRzAfEhEAjnAuJDIBDOBcSHQCCcC4gPgUA4FxAfAoFwLiA+BALhXEB8CATCuYD4EAiEcwHxIRAI5wLiQyAQzgXEh0AgnAuID4FAOBcQHwKBcC4gPgQC4VxAfAgEwrmA+BAIhHMB8SEQCOcC4kMgEM7FCMTn84eq94/XgzBeo89cCxAIhLPhZ1J1rDxhs/AVbxQf/UfEF1sUn5IenWB6cmsmRSAQbsbAAdoNAzkVIb5Qi0++jJ0PDeP19MTUsSr5IRAIR8PPpMYNOi1IfPRhp3wlJ3vi01XdmA3PJ/pfg058DaX/kl7bj0Ag3At6/m80KcWTgXbDanElvig5ra1rsaobDoqzrah3A6VU0uxSxAgEwtHwyQHtsOdRwehTgWoGi1cKLPHFpwJdxLRY4ksyJb7kTX7U45LmFL1WRSAQ7gV5pzYT9qpT4eEaHR+WEl9x4uMSn/yjXfFFIr4ouZWCLJ/UPACAk1DpzqtFn/G86ON8/Jj2BMQHACgxEB8AwDkgPgCAc0B8AADngPgAAM4B8QEAnAPiAwA4B8QHAHAOiA8A4BwQHwDAOSA+AIBzQHwAAOeA+AAAzgHxAQCcA+IDAFjjhhtu8K655hpvdnbW27dvn0pvvPHGUX8tiA8AkB8stmuvvdbbu3dvlY7rlNYlrUmY1/i4wr97xRVXFP49IT4AwFDcdtttSngsNkqrV199NR+b19I0G+a1N77xjRURYoVf4ygCiA8AcN6wtN7whjeYamyNq7FGanv27PGpJHcdHb+D/u09lN5D6UGKAxR8/F8ofoJef+n111+v/h8pJdY4NVVim0B8AIDzIlNyq5KkVEmNBUg/30Hx2xR/S7FOr69n02zIa6co/oTipyna/J779+9X78sC5LAFxAcAOGdMacyUzuT4FoojWalRrNFxn9JlSpc5zQa9tiq/Z2R4guLHqOq74f1tAfEBAM4ZEV9dqqYvpfjTjOxWKPosNYo1kd965nhNRJf+LHLsZwT4GMVrpURZv/3229Vn5g3EBwB4QVg+1113nWrPk57bHyAxfcMIj45XRGTrWcmdLYz8MnJcyQjwJKXXmZIfxAfxAVA4prdVem05vZHitEhseXNJ7jsJ7zsIcF3EuZxpG/wx6QGu5d3jC/EBAM5Ktk1Pqp+vpnhO5NQ/1xLeuQpQ3q+faSe8atPn53JeEB8A4KxI9bYiQ052Ufpk3tLbSn7S9sfp1yheYnqRIT6IDwCrcGlPem4rUur6A5HdcrbTIg/pZSJb8jOf8xcsYA4R8NDnBvEBALYk25lBwrk505GRdkzkLL3N8uPUlCzfIqW+2lVXXTX0uUF8AIAtYeG94hWv8F7/+tfz8eFM7+t6XtXbF6j2pp9H8QTFdF7tfBAfAGBLZge9qbdnJGSzpHe2Nj/T3neXfJ/alVdeOdS5QXwAgDOQ6m1VhpM8bHpbTYdGEeLLVHmN+D7J7Y48TW7YUh/EBwA4A+5A4Pm3V199dYsk82URz2qB0kvll6n2PkXxj2TWSGWY84P4AABnYEp7FPs3DVspXHzy2asivx831d1hzg/iAwCcAYmlLtXdd4lw+iOQXratzwxtuVvEV9+zZ8+2zw/iAwBsgNfZy4jvPSKf5b2DxQiKjrSdj+LXzGDm2SGmsEF8AIANyKBlI767M+IbZYmvLyW+T0iJb6gODogPALABHiC8b9++uqyq/D4jvlFVdSVWpMT5l9LT7KHEB/EBkBtnK/GNUHyqxCfHn5CqbgXig/gAyI1xa+MzVV35+UEp7dUgPogPgFzJiO8/inxG3qsrP/83EV8d4oP4AMiVzKyNG0Y5ji8zbW1VOjfuMIsVDHN+EB8A4AxmB3vh+tmZGyPo2c2u9/f3FBdJiQ8zNyA+APJlduNc3Q9lqrvWV2bZXNqbHezF8cnZHIayMBAfAGBLSDBmuffbpbq7UnB1d8OafLw6i4i4dtlllw11bhAfAGBLuHR18803myrvYSl1jWQ9Pkqf2LNnzzRPU8MKzBAfANaY3bjJz81blPoKW4GZ4k7TqTGbw25rEB8AYEtYMDx745prrqnwElUknY/vzeyFMTub30ZD2ZLe3sH+vOmeG7wK9BVXXKG+E0p8EB8AVpFSX0XW52vvHeyyZmPDoeweu9hlDeIDYDSIcDbvq/uskd9mYQ3Zprd5a0muVl+x6fNzOS+IDwDwHZG5uywdM5vj+r2DTcXTVVu2WfrLlvLSGRosPfrcN83KLA2ztWReQHwAgBeExcPtfbODIS6vpuMnRV48sLmfaZt7wba/TSW8NSndrcjPXzYlPfrM2k033ZT7+UB8AIBzwsiPS34iv50UZiMi0+PLAlzNlP6ye2akqYlZPTjZbGLE//b7VNK7WN6/fsMNN6jtLfMG4gMAnDPXX3+9kZ/ZepKPr6X0kb0bV29ZlTbAZZGhkWJfqrNmDw0TixQ37ZW19vj9+XNYfDaA+AAA54URHkWF5GQ2JeLgBQR+h+LrmRLcVtVcEycp/pTirbz4qbwnv19ldsiFRl8IiA8AcN5waYxLfzK+ryqlQFNam6G4hYKXkHpAZPhHe/U4wA/x6xS3UbxYfp+3sVTth/x+pkptE4gPALBtMqU9Uz2tyr63RoIqNVVk6SBJ/x9TbeZj8ztFAPEBAHLDSE/aAOsiw8r+/ftZaqpqbF7nKi3/7uWXX17494T4AABWkOqrEqERIqe8tP2ogfgAAM4B8QEAnAPiAwA4B8QHAHAOiA8A4BwQHwDAOSA+AIBzQHwAAOeA+AAAzgHxAQCcA+IDADgHxAcAcA6IDwDgHBAfAMA5ID4AgHNAfAAA54D4AADOAfEBAJwD4gMAOAfEBwBwDogPAOAcEB8AwDkgPgCAc0B8AADngPgAAM4B8QEAnAPiAwA4B8QHAHAOiA8A4BwQHwDAOSA+AIBzQHwAAOeA+AAAzgHxAQCcA+IDADgHxAcAcA6IDwDgHBAfAMA5ID4AgHNAfAAA54D4AADOAfEBAJwD4gMAOAfEBwBwDogPAOAcEB8AwDkgPgCAc0B8AADngPgAAM4B8QEAnAPiAwA4B8QHAHAOiA8A4BwQHwDAOSA+AIBzQHwAAOeA+AAAzgHxAQCcA+IDADgHxAcAcA6IDwDgHBAfAMA5ID4AgHNAfAAA54D4AADOAfEBAJwD4gMAOAfEBwBwDogPAOAcEB8AwDkgPgCAc0B8AADngPgAAM4B8QEAnAPiAwA4B8QHAHAOiA8A4BwQHwDAOSA+AIBzQHwAAOeA+AAAzgHxAQCcA+IDADgHxAcAcA6IDwDgHBAfAMA5Ri4+P0xOBSF9aJisUrpmI/R7x6t+qMR3C8QHgNuMXHx08G36QH7BWvhpqgR7KwULF+IDwFFGLj4S0DNUKutT+jzFsqV4PtDvz/L7IZT4AHCbcRDfq0lKl1J6aWAp/EH6fY0oDpp00hwAADcZB/F5ga56qtRGZD/DSA/iA8BdxkF8FZJSxaQ2IvsZEB8AYOTiAwCAooH4AADOAfEBAJwD4gMAOAfEBwBwDogPAOAcEB8AwDkgPgCAc0B8AADngPgAAM4B8QEAnGPk4muFPS+g8CW1EWqRgo5Op+e7XoOibPB57VjobjhXe9eT0k6i7l3R1BYeTz/fZp4pItJ7FSVec75H+bLn7bi/+GvqIiMXXzuKq/SB1UBSGxFk0nZnyWuHOsrCzFyi42DPCwq8nu1osXpR5xHvgs6nrJ/jzs4RFbvmDtM5dq2fYxGR3quQrmUY1zjouB6ESd2nlKImUSVJVltqoQ39x63Jf3Tu/ab1615WxkF86ksElsN8hhZfT0VZaJP02gPxFXg9F70LO496uzuf9maiY1bPcaZzVAXLj8RXyDkWEeo8QsqXEoEKLs3Gm4JL2PR6Z9HbMdej690lYXaVHFthXOH34d8B58bIxUc360G60R+g9CFObYS890OUfqgVJa+j8Cgqo774eUEZn0oDMaeX0zl+WM7V9vX8ED10B1pRd6olIrJJM+IlxXg9xeQS+vxfs51nigjfpBHdryh5kCKkuIde/2W6tu+keBvFHRRvpNcua4bJxX54rOkdOF4h8SlJ+vq+03Xp6pKwkmFS9VUep38/eNTqfZlURi6+ILMnhq3wN+658eay7bnB5yLn9BZ6ENaLuabqJj4d0IMYhIuqFGaTjNz/hR8Vc45FhDqHcHNwPo03BW/PED9L8XU6Psp/4Oj4F+n339wM45dPzy/WVQlSqsJ+xLUaVUWu8dqTXFrk0jLQjFx8dGNO0o1ekb0x+pZimTLIcln33JB2IE5/lM+RLuzzdq9n/Lw8nH/jR8caPlV5bZf4qPRS5RIMxffT554uIM8UEgGnkYrlQcTLdA/7FPwgrgZ6e1SRZTIQp5Eib9gVxk/S+z1M6c9R/PPW/PEdgVSRp0mGbWkrbIYnrN6nSWHk4guwr+7QZEp8d2jxqa00rV1Pfv9Af86XAxIft/UFxYnvdZRB+5JRLZ7jCIK3QuVz0n9U1jZGYo753q74WpjLSoxhel9EhAn/zucp/Q1Kb52Kui1TLW7PL1bVH8rI7fZAiK8EQHxuhRIgHxspRqkQ+br0s9VoX0v0ixQRHb+uzaVzEuCu+aP8wNdaneNe7eCTVu/dOALxlQCIz+1g+fHzI+2BnM+5hMhV5L66V/x7+t84X/wBd5bsDKVD6q51bjetccfR9MHjqqPEBSC+EgDxIc7I71Jtliryqq/bDNczJcFHKd587cOhkl2be4LDuBLM0fFc+Qb4bwbiKwEQH+KseV/aB4NBWyFfu9W0PTBMuiS+/Wo8LbcDduJa49CSp3uCyytAiK8EQHyIc30GBh0nqsd4ZSDA+CMkx0uCTuzNzC1W1aDojh5QXUYgvhIA8SHO+VlQVeBkswBX5edvUby13el6Td0LXLvgIN3XB7s84N/q/S0aiK8EQHyI7TwTOo+kHSLLwWCw9MeaYXIh56m2GgCtZjpZH6tZJBBfCYD4ENt+NqQXOJDxfwF3gmgB/i1Vd/fxvOGZsFvhKZ5m3nAZgPhKAMSHGDLW5BkZlP6ixAyGfpeSXfg5FkQlCLtqcYpJB+IrARAfIpfnZEP7n+74kNcXdkVHvMaCWjVGL43VmeweX4ivBEB8iDyflUHbnxr2siLzgT+860Ds1ecG8rO9MIVNIL4SAPEhLD0zpurbFxH+xu5Det1FXhR1knt6Ib4SAPEhrDw3eiqcSfvS4xv5arHUxWojmtyVXiC+EgDxIew9Oxvkt8LT3aik97ZArx5dnwkXebaH1XtvA4ivBEB8CJth8pK0+amfqap7ZVMthx/XuKMjmLDODoivBEB8iAJCj/ULTXtf/IV6GM80OmpV7EpzbrJKfRBfCYD47GRUtZadmt+q5rhm0mHjjIUDBguQWnwOhnqGZKiL3tqAV77W83t5cYOdUVyZCmNvZoI6OyC+EgDxWcsz5oFfUcM6IjOxP4/Ivl/cl60Rln3didDXqyzzclLpQqNrts/53K5JYr6LmuFBpb1/o3eGi2ttiA/iKxKIz8o5rpvxbFLFSzcCGj4G7yc9pWbzJv0Z5jhK/x++3lzKWtHr6yWyArOZcWHrGmzxLKU9venKLl9rhsnupt4IamJ2LoT4SgDEZ+MBT+evnqbjn6Pjn6T0bZTelUfQe0ka/wwd/zydyy9Rejd93q/Tax+n48fUjmpRfNpPd5RLr39fVlNeE1EWKkB/0N63LPKLAr1P8MQ8UxBfCYD4LIlPl/qe8cIv8l616Wbfw4fe/SzIbBbOeTKQzcVVW9l7e14z7Dbp9ZfRed7OexjT7x2TUt9AgGpjIZFfWFg12LT3mWvEfxxeLs/VRJT6IL4SAPHZyDOmsyE+2ViIL/Y+wPvVxnV6rTZ88FaPJlXHdcqPvC9unffCJfFVpu5L1ArIviwHpa5v+D/4O/wzCiodxp/3B9XnfnawcRGlPz8yGx7xbm9KfvN6T99uzV94wmpeyAOIrwRAfJbFdyi+qDkfexRWSzON8Lha966VlgJjVYKitKaqkbJDGn0/rzkXN1th8tP085ekGswlMP3gFiU/3SNtxvY9Rd/9Ja0JKfVBfCUA4rOUZ3Qb38nGfHIRL8bZHNEDvWMu9tR4Ob0vRpWufX36oJIiy7itq8FmJZW4nxGhVfn5g02N+r5ewfkdUp2vjfu4PoivBEB8FvLMoI3vZCPsXdgMuc2tNzYlmVZHlQrrDdU22OVFA67l/XPV99c9wFp+tkt+Wngr+prFPe/eRyrewcNjv00lxFcCID5LecaU+KKlC5sRiS8aH/HNLFCVd15ViyvcNthS9z/+LromJ9JBxlLyCyz/gZBmgTXd1hdfq6vocbWxML7yg/hKAMRnWXwjruqeDZ4rW733hLfzflXiq3MpqxF1LyD5PCHnoKeXWS71SV7ry0yXe8yA5ub8+A5ohvhKAMRnWXwRVXXHUHwGP+0QoZKfvkaX8MBi+f4reqyf5fa+QXV3qX7PsWrjYHes9+eA+EoAxOe2+BiZOcEP8ZRUNW+S4S6r2Slvdq5VZkpdGPfpHl3aGvOZHBBfCYD4LItvTKu6m+Hr4x141mtH3dpMpEpcvykdNP3AdlufbudbkVkmPynyrV1wf2/Ul2VLIL4SAPEVIL55Hjoy3uJjeFVk+s7Vlt4L91IuganzMSvC2MoTG6ewPcALFszQM9YY0+ouxFcCID4LeSY7nKWzNHbDWc4G521vTk174xkgXOr7qIivb/0ZUyU+lmDyKe/kV732vXoK3jgC8ZUAiM9Gnil+5kae6KlwqsPjVhnesmq31Kfa+VbVtQvjbzY7vaDV4U6X8ezZhfhKAMRnKc9MUOfGZnhg8w6SdT2KfbpOX5KBxqt2n7PYXLO+H/YulTw5ltcM4isBEB/Etxku7bUjNbiZ88XvDoQUW7le6prpnl21SnMrjG+Wnt3qqK/FVkB8JQDisyy+CenVzVKf+6Ia1yfLXr1ThNe3mS+kXXRF5u3+W8mTY/mcQXwlAOIrQHwT0qubhfNFS++EdovkC8sLF6g2RJktEr9TZnDUR30dtgLiKwEQn2XxTWBVl+H2Nc4XrU7y2sFQE5slPnW9luW6/aoRX+P+z476UpwBxFcCID7L4pvAqi5Dpb2KKvF1ei+i/PCsbfEFqn0vFWyH80Q7imuNzvFRX4ozgPhKAMRnI89kh7N0L2ouxB7FRInPl2lsFLxm31PqvGTIia2HO63qhsmDbS2+Ko+BHDcgvhIA8VnKM2lVN5nQqm7MKzVztNSiBdbFJyvC6Ov2QanqVv0x3HYS4isBEJ+NPLNhz42JG8DM6B5dtQ+GT8d/V7D4HmrzkJowVtPnxg03xBduEN+PtKIei286UBu8TH7Q+TV4lDyl/1qLT4/St3gT3RLfBM7cYEwbXzNMdlJ+eEY/Czan+cXZNr4FqerWmuHSqC/FGbghPl1tWWXxkfSu5RJfIJu2lCP05jQkv5sgPhvikza+CRUfxSspX3y70M6NKDnQptImRa0ePT7qS3EGbohvY4nvI3T8bnrtPfRvv1yG0OeizuljIj67K3E4Ib5SDGepShPIdYNxfEUNZ4nfm47jewhV3ZGIT/4CyYenx5Y+azQhGVtdRz+0/XmOiW++d9G47blxLgRqH2BVG3i7lF4tz9yIZQl6tTTVz8oiCRjArJ+ZEXduhKrx9Xn1l6kkoasXyfN+mM7FRIlv6Dwz2Z0bTdWxkFTben/eDxjxBfbn6q6K+G4T8Y1lJ6IT4kPkfhMdEN9kD2D256mEOr/kNReOT9Efwf+j2/dUO3cRaxiutsLkSmlfxCIF+pmB+CY/XBOfqepOkPh4/Jyu5l67YY9dm1XddFmq+Dl/PnmxDBsby2sG8SG2cxPdEt8EdW6YhT/pftSkt/+/Z5aksr3hkFmI9IlGeLjeDI+pcYTjCMSH2M5NdEB8kzmOb7pzXC1OoKuZvX9CEnpWnY/V4U3mmqWDl397hoRHUeUxs+MIxIfYzk10QHybqroTsCxVS3VoHON7UdelvfiQOhfZb8P24OVg0KP7C3ooS7fuhd8c9WXZEogPsZ2b6ID4JqvE1xosSFCX9Cqz2rKeUWH3j4RcL07XW1FyvezyNpYdGwzEh9jOTXRLfGM+nEUPUlayqzU6sTc9191FP/+VOo9QP8w2e3MDXZpclev2leloKWgo8Y1nNZeB+BDbuYluiW+Mp6ztItG11W5msVpt2TvU497cvxwsNR9bb9/bVM39oK+nUlaDMe3YYCA+xHZuogPiG+9eXX5wuRTa0ENW6iy9ygNfr5B4/kgGKS8PhrFYFF9oBsvrvTZaeoUgtWLQLst5YhggPsR2bqJj4lu6cNymrE2rFYbi6gVUCvX1vhqvovSo+u5hnJnBY7m0lx3GEsVfoz8OO5vqPo3f/NwsEB9iOzfRLfGNwcyNXfcd5c+nh7THpbra7rDLqbdzXl2Tt/OwFb1IQCo9+1VcGRCtp8KpmRsLlHoBb3LUGd/SHgPxIbZzE90S30Lxw1lItqqX1sx+YNkF3I7HJT2Sy261wGh8OcWfZxalGJT0CnieVBU3NHPg1covr5P5udWZg48Vdam2BcSH2M5NdEt8Ue9FDS0ckk9SGTZk9zN9HKmlo0zUWHC8okmbS3ULSaWhFhnQvbY8No7Et4t+vpPO/c8zK/KsqHm4BVVvJWRertyLMP7DdtjzKKrNaHw7NQwQH2I7N9El8T0zdSgO9OK1+YQ0/uvjaPCzGZZiJLeTSn216HiVqrc8A4M7Dd5Pv/8NJbzBKjwrvpS6Bh0N9vOAP+jUWNMbiCd75BzGduxeFogPsZ2b6JL4nmuFyRvofL+XHurvo/TSYcOXoOPX0Pt/P73/6+nnWYofJon9e4p30bl16Offp1ji7yBDRdZ1CS9e8XUpz6wvydehsOfHlCgzy8z/3sx87M1E3epUOH5bSW4FxIfYzk10RHzSa6lWFVbrHS7nGeo9VbtcYkpN66ng0nXz0mPuOeXfVRtJ+er1Ytryzrgu0WDTIvoupyn+acuU9u4d30HLWSA+xHZuYunFJ8srKfnJ8XqQc/ip1FSsqetKJbmAx+DpcXgsOv55LTPtrKg2vDPClCz9zDhB+n7v5nvPHS+7oq437r25BogPsZ2bWHrxZaq66Tp2uhdz+PAz7+VHg591aMGNqkT3QtdEZGc6ND71zod+y/Pe+1fedNjzLj60aDUP5MnoxRcmp9QLVhdITDOZbp+QDJZHJh6HGJxTIo3cseUHpvziQ2x6hgarK69I+lwrXHpVi4THqyw3wvEesLyZkYvP5xKf7Axm8catpdUW3hNAn2Cpwtfpqm6X0uOrLN5EiM+hGEhP9tTgFVjC+C0+VW19XgIr7KYLoE4KIxcfl/hMsd7ajdPvb6bX6GNJyxB+msaZRnmbDwPE50qYayzS01tHhsndel/quOaFj3s7o6NW770NxkJ86gXrVd10l7WFoEN/rcLkp+i1u8oQlCn5XH5CjfPCvrqIvJ6bcEvp/c7OTuy98r6u16RSXiOcjF7czYxefJHqDud/tL+9pCoJ9fbpwaNxbgNSRx+xDHxNbvZNdR7iQwzzzITJBun5erzgJ1/6Sx+le7Dk6dknevHTSWT04iu+xPemlh4tvyPQU5AmPuhcpmUc1b+C+BBDxtpm6emSXvzHHsmuoafPVc0f3Ell9OIrekPxKLlVJn6P5UbH20HP8VTiu0Pmb0J8iPN/TvRMEBlMzWMK9Rp7dPy76z+47jXUSjBqTrGqaUwyEF8JgPgQQz0fYeb5kJWbgyidRRLunjvqNTpqkYaqmUs86UB8JQDiQ2z72cgsLRXoaWh9WdfvGfq3OwMq5Xn3/rUaq1eGkp4B4isBEB9iG5EuSS+zRZZFfizD/0XX+ZXchtem694MexXdhjyZPbhbAfGVAIgPcR6xofNCdmGTBQfib1G8feaBRRn1ENen5o57Ta7mdspR0jNAfCUA4kOc03MQxpuFtyI/c3y4FSX/mPPRrver1Z2r7blFb+fcEav3dVRAfCUA4kOcU8jspUCWqhfhHeG1AGcivdQ9l/Jac5R2ul4wN/mdGGcD4isBEB/i3J4DKfFF8fMkvEcpffN3v/8RVY2dCXk/3qQS0HE7XLJ6L8cBiK8EQHyIc3oOdPVWlfJ2Lyyph/+7HjjM4qtVDx3z/ANxqUt5WSC+EgDxIc7pOTCrq4RqdZWfUqurUNXW59VV5srVefFCQHwlAOKzlGcGK/pYXMMxTtPBysp2zmswI0OlvJfIq1qdRI3Rg/ggvokD4rMS6SrIgVrv0N4ajua99X4aZl9cG+emp6MFgy0hH3nJ+5e8hx/hISsQH8Q3YUB8FvJMaJZ+N5v/2FrDMfPeeo9ckV+c+9Ji/qBkyT/3pVf3P8nqPvVW56jXDMd/T9w8gPhKAMRnI8/EpqrLm+r8YtBJ3krp2+ysp5jw+95J739Mrm9f7mPu55fZJc2kLMQfbGn51Voht/uVX34QXwmA+CzlGb2i9enWwtKL7K3hGMsm42rlk9dQ+m0R7mo67i7vczP78XIvry71PV6bO75jOlRj+SrTDlR7Ib4SAPFZFd+3W/O9720uqNVJpvJfTzGuyf2b5vF0JKGflTUV+6a6bamzY/M2kQv6PnZr3n8+5QWd8szL3QqIrwRAfFbFd5rE9wrJMxUb5xYcWKTz6nm75hYrM9FRfhD/WKTX122M+d/LTXv0O8XugwAACDZJREFUqnZFvxPfrEufSspjtUdu3iVtOt/KLfese174F7yS9GNyTSC+SQLim2zxMUHY4/ev8udQlfcSOrdv6eqo3tXMxnahmXY+2TIy/qrf6e3WJc+kMi49vf59f+8FB3sUMUWSTxxIvObcovc9B76sS3whSnwTB8RXAvF1ltSyT2pAcaQ6Gu6Uz19JxxFakV+6deSySPCjlHrt+aTKq7IEC6PbQS04cMLz3/dNz793nY579eBAPEXCmtLpcOHfF0+16T2n7zs6Red8ePAHAOKbGCC+yRcfE1B1t9nRa+C1lfySj4iclgOrVV4zeJqXmudZHcm/k5WWScJcDR9NlVd/h2MUR6p0L36Pzv+vKf0s5b0nhg167zTlwdyDawHxTQwQXznExwQdtUJKhVM61wvoYfyKPJRmnq2lUt+GWR0nm2Hy8qbeRa3aHNGqy0HUpThC8ekq3evP+jrvrctzPFRI/tn0B8DW8wLxWQHiK4/42lzi45JOFNe4ykviuVV6X1dNh4SdZyUzsFlXff/nBZ1j3kvmHvWa0Wh6ePVQHxJf+Bku8S3KgO9lSleHDSV5STftHwzxTQoQX3nEx3A11/uVr6ihJXxt6YG8X3p5ZeiJtYHNm2Z1JL9gZnXMdBYLX4WZ85Qu8ZH4ojiWvGexHc5mQHy5A/FZyjMjEh8zTcJpRt3KDrq21fnFBsnnf6vvZaq81gY2Z6u8yVorTC6XPZtrPpVG/QKXrYL48sjEEF+eNxHis0wr6nrNcFGmkamq7zUysNmMvbOykEFGfn2ZQ7zUCHv15kEe15dUdtx9oqhLAPHlkokhvjxvIsRXACy+Xerhj2u6lze+W3p3l2ULSCtDXAKp8tJ7S29yPKc6Gubj2iUP/5nXXihmLi/El0cmhvjyvIkQX4HwedfDrlf/4LEKfYdFPdhWb/od2G3vG8zqCOP9vkhYSbCAhQwgvlxuJMSX402E+ApChpSkK6fQ8Wt5xRj1HQfDTyzIz1R5EzOr40vNKN4p36XCnR62gfjyyMQQX543EeIrEJbMzrCrdkALtAjfke19Day198lirOlCBvFvBSHvubtYbYQnrC9fBfHlkYkhvjxvIsQ3AnhWx65DJINDqtT1Z5vlZ+E6ZKu8puT3lnRWB/fyWhziAvHlkYkhvjxvIsQ3AvT+GHQdSDgkwZeRfJ5R31UNxrW9kEGyKuJ7ij7/EiU9/i4WZ3VAfHlkYogvz5sI8Y0ALl3xRt96ZzR1Le6SfUFW5Fqs2Wnvyw5sVjL8k5mFI96Fh45WGp2ed/H9du49xJdHJob48ryJEN+ICOYWvcZ87LU7STXQ4/s+Jt932V6VN5Uq/9yX7Sl/Xq1tFyX1nfOJlfsP8eWRiSG+PG8ixDdCmuo6JHQ9eO2+3kUkom+YJaxk0HERCxkscw/zoMeZqt85V3shvjwyMcSX502E+EZISwkh28ub/IiUxlYGszos3P/srA6dHqv+6qOVqTkeZpNUqnOfz/U8Ib48MjHEl+dNhPhGTJvEVzn0Oa8dLtZ4MDFdi183sy3MrA4b14TFKsvhL8tGRffoVVTi2u7Opz2/k98QF4gvj0wM8eV5EyG+MaAVLqnBxKqXN4oDOv6C+u5q9zRLCxls7ERZk4VLZ2VbylrQobwwl4/8IL48MjHEl+dNhPjGAD2kZJG+V7fGixrQtdknvbxSMrPUyzsY4iJj+5IvNOaW/NbBhHueK825fNr6IL48MjHEl+dNhPjGBF6afabzGVXVlN3D3hdEssCApbF95tpv3J4y/oCay0vfoz53gqrgw5f6IL48MjHEl+dNhPjGiKnohKryNkgS053PUF6Ie1LV7Vvr5d08q0MvXPqjskl6XbU7DjmfF+LL5SZBfDneRIhvjGjpJavUsBKdJj9A33XDAgb2NiraMMTl/zU7yYtbslfHsLM6IL48MjHEl+dNhPjGDLWQwVycDnEhCb072DCXl6umdranlPc3Vd4/1ENtFiuq8+Xgke2fE8SXQyaG+PK8iRDfmNIg6e3/lc95Fy8cZ/k9Ivepb1ZvtnCtslVeM6vjP/hqCa1uvdVZpO+0vZIfxJdHJob48ryJEN+Y0up0pZqpBja/ikT0rLT3ySIDtjYll8/QbYqnW1HymibPLAl5Y3KVN8/7XMotvjA5Jf+4qv8x/9DtHSQDnaFvKZ/40rYdER+P4Ld3PQeZL/5SoeILU/Etpw+azTwzoeJrUwSdpM4dDSSen/EHpT6LeSId3GwWSf30pQe7XmUu2fZUNj/igdlHKJT4upLn+hbztcXQba4UTwdS4lPr+tu0ra8v2LqI74fLJ77EiO/HRXzrJrVzPc39ir9G4msWIr60FBNfZj7ft5hvVJ7R4uuT+F45KeJjdneOec2Fntc+2K20Dqre1U+I/KzlCxnaYtI138zq0MvVV6c7j5/3efgbS3xL5jm26Qp7kV775+i8lPj+Lx3wumJUBIytBH3g05SJn6YLd4riJsnEVQt5biQMxBffRvE8nfNTlFq7nvz+VJo4TekThZX4eIaCLvG9ls7tW5RfnqF887S1PBOpPHOS0r8j8b1sksTH0HdW1UyuYjY78XfTNfsb9dCFNq+Zqsb9g/4MlfI9ukry5nk/b8FG8T0a8JhBznv28rXNIP/EfP2/SscBi6/tc4Rxm49thK/SWH9OlNQlE9vIbyNB2vc4eJ22mcDy9VTXMkxm+AaS+LyCqromqvwXU99Xy3km1HmGJFKZtDwTkPh0nuhVuI2tFXWn6Y/VjM1rls13lFLeSHapPBJub3OijPj42Kf34zxn9fsXcG0Czkf/H6YlJptWzpyQAAAAAElFTkSuQmCC" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --navy:#0b1b2e; --navy2:#12263f; --navy3:#1b3350;
+  --ink:#16202c; --text:#3d4652; --muted:#737b86;
+  --line:#e4e0d8; --line2:#efebe4; --ivory:#f7f4ee; --paper:#fbfaf7; --white:#fff;
+  --blue:#1488c8; --blue2:#0d6fa8; --li:#0a66c2;
+  --gold:#b0915e; --gold2:#d6c19a;
+  --ok:#2f9e6b; --warn:#d9922b; --risk:#d24b4b;
+  --serif:"Noto Serif KR","Nanum Myeongjo","Times New Roman",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --wrap:1440px; --head:72px; --r:18px;
+  --sh:0 1px 2px rgba(11,27,46,.04),0 12px 32px rgba(11,27,46,.07);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);font-size:15px;line-height:1.6;letter-spacing:-.01em;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{max-width:100%;display:block}
+.hide{display:none!important}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,3.2vw,48px)}
+.serif{font-family:var(--serif)}
+main{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column}
 
-      --blue:#2563eb;
-      --blue2:#1d4ed8;
-      --purple:#7c3aed;
-      --purple2:#5b21b6;
-      --green:#22c55e;
-      --amber:#f59e0b;
-      --red:#ef4444;
-      --cyan:#06b6d4;
-      --chip:#0b1220;
+/* ---------- header ---------- */
+.head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line2)}
+.head-in{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:14px;min-width:0}
+.logo img{height:40px;width:auto}
+.logo-tag{font-size:12.5px;color:var(--muted);padding-left:14px;border-left:1px solid var(--line);white-space:nowrap}
+.head-act{display:flex;align-items:center;gap:10px}
+.tel{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:15px;padding:8px 6px}
+.tel svg{width:18px;height:18px;color:var(--blue)}
+.btn{appearance:none;border:1px solid transparent;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s var(--ease),background .15s,border-color .15s,box-shadow .15s;white-space:nowrap;line-height:1.2}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy3)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(20,136,200,.25)}
+.btn-blue:hover{background:var(--blue2)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#9c7f4f}
+.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-text{background:none;border:0;color:var(--muted);padding:10px 8px}
+.btn-text:hover{color:var(--ink);transform:none}
+.arrow{font-family:var(--sans);transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
 
-      --paper:#ffffff;
-      --paperText:#1f2937;
-      --paperMuted:#4b5563;
-      --paperLine:#d1d5db;
+/* ---------- intro ---------- */
+.hero{position:relative;background:radial-gradient(1100px 600px at 85% -10%,rgba(20,136,200,.28),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(176,145,94,.22),transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0e2238 55%,var(--navy2) 100%);color:#fff;overflow:hidden;flex:1;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 20%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent 85%)}
+.hero-in{grid-template-areas:"txt choose" "met choose";grid-template-rows:auto 1fr;position:relative;padding-top:clamp(44px,7vh,96px);padding-bottom:clamp(40px,6vh,80px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);row-gap:36px;align-items:center;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.kicker:before{content:"";width:26px;height:1px;background:currentColor}
+.kicker.dark{color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.7vw,54px);line-height:1.32;letter-spacing:-.035em;margin:22px 0 0}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-lead{margin:22px 0 0;color:rgba(255,255,255,.72);font-size:clamp(15px,1.2vw,17px);line-height:1.8;max-width:560px}
+.hero-in>div:first-child{grid-area:txt;align-self:end}.hero-metrics{grid-area:met;align-self:start}.hero-choose{grid-area:choose}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4px;border-top:1px solid rgba(255,255,255,.14)}
+.metric{padding:18px 14px 0 0}
+.metric strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.1vw,30px);line-height:1.1;color:#fff}
+.metric strong small{font-size:.55em;margin-left:2px;color:var(--gold2)}
+.metric span{display:block;margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.45}
+.choose-h{font-size:14px;color:rgba(255,255,255,.7);margin:0 0 14px;font-weight:600}
+.choices{display:grid;gap:16px}
+.choice{position:relative;display:block;text-align:left;width:100%;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border-radius:22px;padding:28px 28px 26px;color:#fff;transition:transform .2s var(--ease),border-color .2s,background .2s}
+.choice:hover,.choice:focus-visible{transform:translateY(-3px);border-color:var(--gold2);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));outline:none}
+.choice-top{display:flex;align-items:center;gap:16px}
+.choice-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--navy);flex:0 0 56px}
+.choice-ico svg{width:28px;height:28px}
+.choice small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.choice h2{margin:4px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(21px,1.8vw,26px);letter-spacing:-.03em;line-height:1.3}
+.choice p{margin:16px 0 0;color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.7}
+.choice-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.choice-tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
+.choice-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.6)}
+.choice-foot b{color:#fff;display:inline-flex;align-items:center;gap:8px;font-size:14.5px}
+.steps3{background:#fff;border-top:1px solid var(--line2)}
+.steps3-in{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.s3{padding:26px 24px 26px 0;display:flex;gap:16px;align-items:flex-start}
+.s3+.s3{padding-left:24px;border-left:1px solid var(--line2)}
+.s3 i{font-style:normal;font-family:var(--serif);color:var(--gold);font-size:14px;letter-spacing:.08em;padding-top:2px}
+.s3 b{display:block;color:var(--ink);font-size:15.5px}
+.s3 span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.55}
 
-      --reportBg1:#0f172a;
-      --reportBg2:#111827;
-      --summaryBg:#08111f;
-      --summaryLine:#1f3a5f;
+/* ---------- quiz ---------- */
+.quiz-screen{background:linear-gradient(180deg,var(--ivory) 0,var(--paper) 340px)}
+.quiz-top{padding-top:28px}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.crumb .pill{background:var(--navy);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,2.4vw,36px);padding-top:18px;padding-bottom:56px;align-items:start;flex:1}
+.qcard{background:#fff;border:1px solid var(--line2);border-radius:24px;box-shadow:var(--sh);padding:clamp(22px,3vw,44px);min-height:min(620px,calc(100vh - var(--head) - 120px));display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:14px}
+.prog-bar{flex:1;height:6px;border-radius:99px;background:var(--line2);overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:99px;transition:width .35s var(--ease)}
+.prog-num{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog-num span{color:var(--muted);font-weight:500}
+.q-sec{margin-top:clamp(22px,3vh,36px);font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.q-title{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(21px,2vw,29px);line-height:1.45;letter-spacing:-.03em;margin:10px 0 0}
+.q-desc{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(20px,3vh,32px)}
+.opts.one{grid-template-columns:1fr}
+.opt{position:relative;display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 18px;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s var(--ease);color:var(--text)}
+.opt:hover{border-color:#b9c4d0;transform:translateY(-1px)}
+.opt:focus-visible{outline:3px solid rgba(20,136,200,.35);outline-offset:2px}
+.opt .mk{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1.5px solid #c3cad3;margin-top:1px;display:grid;place-items:center;transition:all .15s}
+.opt.multi .mk{border-radius:7px}
+.opt .mk:after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+.opt.multi .mk:after{width:11px;height:6px;border-radius:0;background:none;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(0);margin-top:-3px}
+.opt.on{border-color:var(--blue);background:#f2f8fc;box-shadow:0 0 0 3px rgba(20,136,200,.1)}
+.opt.on .mk{border-color:var(--blue);background:var(--blue)}
+.opt.on .mk:after{transform:scale(1)}
+.opt.multi.on .mk:after{transform:rotate(-45deg) scale(1)}
+.opt b{display:block;color:var(--ink);font-size:15.5px;font-weight:700;line-height:1.45}
+.opt small{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.5}
+.q-nav{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.q-nav .r{display:flex;gap:8px;align-items:center}
+.multi-hint{font-size:13px;color:var(--blue2);font-weight:600}
+.aside{position:sticky;top:calc(var(--head) + 18px);display:grid;gap:16px}
+.panel{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.panel h3{margin:0 0 14px;font-size:14px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.secs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.secs li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);padding:7px 0}
+.secs li i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;flex:0 0 24px;background:#fff}
+.secs li.done{color:var(--text)}
+.secs li.done i{background:var(--ink);border-color:var(--ink);color:#fff}
+.secs li.cur{color:var(--ink);font-weight:700}
+.secs li.cur i{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 4px rgba(20,136,200,.12)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-width:0}
+.kv span{display:block;font-size:11.5px;color:var(--muted)}
+.kv b{display:block;margin-top:2px;color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel-dark h3{color:#fff}
+.panel-dark p{margin:0;color:rgba(255,255,255,.7);font-size:13.5px;line-height:1.65}
+.panel-dark .tel{color:#fff;padding:0;margin-top:12px;font-size:18px}
+.panel-dark .tel svg{color:var(--gold2)}
 
-      --accentBoxBg:linear-gradient(135deg,#eff6ff 0%,#eef2ff 100%);
-      --accentBoxText:#111827;
-      --accentBoxLine:#93c5fd;
-      --accentBadge:#1d4ed8;
-    }
+/* ---------- report ---------- */
+.rep-screen{background:var(--paper)}
+.rep-hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
+.rep-hero:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(rgba(20,136,200,.35),transparent 65%)}
+.rep-hero-in{position:relative;z-index:1;padding-top:clamp(32px,5vw,60px);padding-bottom:clamp(30px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.rep-hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,42px);letter-spacing:-.035em;line-height:1.3;margin:16px 0 0}
+.rep-hero .meta{margin-top:14px;color:rgba(255,255,255,.62);font-size:14px}
+.rep-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rep-kpi div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;min-width:0}
+.rep-kpi span{display:block;font-size:12px;color:rgba(255,255,255,.6)}
+.rep-kpi b{display:block;margin-top:4px;font-size:16.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-top:36px;padding-bottom:64px;align-items:start}
+.toc{position:sticky;top:calc(var(--head) + 20px);display:grid;gap:16px}
+.toc nav{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:12px}
+.toc nav a{display:flex;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--text)}
+.toc nav a i{font-style:normal;font-family:var(--serif);color:var(--gold);font-size:13px;min-width:20px}
+.toc nav a:hover{background:var(--ivory);color:var(--ink)}
+.toc .cta-mini{background:var(--navy);border-radius:18px;padding:20px;color:#fff}
+.toc .cta-mini b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.45}
+.toc .cta-mini p{margin:8px 0 14px;color:rgba(255,255,255,.65);font-size:13px;line-height:1.6}
+.toc .cta-mini .btn{width:100%}
+.toc .cta-mini .tel{color:#fff;justify-content:center;width:100%;margin-top:8px}
+.toc .cta-mini .tel svg{color:var(--gold2)}
+.toc-tools{display:flex;gap:8px}
+.toc-tools .btn{flex:1}
+.rep-main{display:grid;gap:22px;min-width:0}
+.sec{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:clamp(22px,3vw,38px);box-shadow:var(--sh);scroll-margin-top:calc(var(--head) + 16px)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.sec-h i{font-style:normal;font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.06em}
+.sec-h h2{margin:0;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(20px,1.8vw,25px);letter-spacing:-.03em}
+.sec-h p{flex-basis:100%;margin:6px 0 0;color:var(--muted);font-size:14px}
+.lead{color:var(--text);font-size:15.5px;line-height:1.85;margin:0}
+.lead b{color:var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:24px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
+.bar-row b{color:var(--ink);font-size:14.5px}
+.lv{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.lv-0{background:#e8f5ee;color:var(--ok)}.lv-1{background:#eef3f8;color:#4a6585}.lv-2{background:#fdf2e2;color:#b5731a}.lv-3{background:#fbe9e9;color:var(--risk)}
+.bar-track{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line2);overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:99px;width:0;transition:width .9s var(--ease)}
+.f0{background:linear-gradient(90deg,#7cc8a3,var(--ok))}.f1{background:linear-gradient(90deg,#8fb3d6,#4a7bb0)}.f2{background:linear-gradient(90deg,#f0c27a,var(--warn))}.f3{background:linear-gradient(90deg,#ee9a9a,var(--risk))}
+.callout{margin-top:20px;padding:16px 18px;border-radius:14px;background:var(--ivory);border-left:3px solid var(--gold);color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.7}
+.pains{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.pains li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--paper)}
+.pains li i{font-style:normal;flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#fbe9e9;color:var(--risk);font-weight:800;font-size:13px}
+.pains li b{display:block;color:var(--ink);font-size:15px}
+.pains li span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.6}
 
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,Noto Sans KR,Helvetica,Arial;
-      background:
-        radial-gradient(1200px 700px at 15% 10%, #0b1b33 0%, transparent 60%),
-        radial-gradient(1000px 600px at 85% 22%, #140a33 0%, transparent 55%),
-        linear-gradient(180deg,#070a0f,#0b0f14 40%);
-      color:var(--text);
-    }
-    a{color:inherit;text-decoration:none}
+/* service / program hero */
+.feature{border-radius:20px;background:linear-gradient(140deg,var(--navy) 0%,var(--navy3) 100%);color:#fff;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden}
+.feature:after{content:"";position:absolute;right:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(rgba(214,193,154,.25),transparent 65%)}
+.feature>*{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:6px 12px;border-radius:99px;background:var(--gold);color:#fff;letter-spacing:.02em}
+.badge.blue{background:var(--blue)}
+.badge.soft{background:var(--ivory);color:var(--gold)}
+.feature h3{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.3vw,32px);letter-spacing:-.03em;line-height:1.35;margin:14px 0 0}
+.feature .sub{margin:6px 0 0;color:var(--gold2);font-weight:600;font-size:14.5px}
+.feature p.d{margin:14px 0 0;color:rgba(255,255,255,.76);line-height:1.8;font-size:15px;max-width:820px}
+.feature-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.fbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px}
+.fbox h4{margin:0 0 8px;font-size:13px;color:var(--gold2);letter-spacing:.04em}
+.fbox ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.fbox li{position:relative;padding-left:16px;font-size:14px;color:rgba(255,255,255,.88);line-height:1.55}
+.fbox li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.feature .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.svc{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:10px;position:relative}
+.svc.top{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,145,94,.12)}
+.svc .cat{font-size:12px;font-weight:800;color:var(--blue2);letter-spacing:.06em}
+.svc h4{margin:0;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:18.5px;line-height:1.4;letter-spacing:-.02em}
+.svc p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.svc li{font-size:13.5px;color:var(--text);padding-left:14px;position:relative}
+.svc li:before{content:"·";position:absolute;left:3px;color:var(--gold);font-weight:900}
+.fit{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.fit .bar-track{flex:1;grid-column:auto}
+.fit b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+.svc .more{font-size:13px;font-weight:700;color:var(--blue2)}
+.why{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.why span{font-size:12.5px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9)}
+.why.light span{background:var(--ivory);border-color:var(--line);color:var(--text)}
 
-    .wrap{max-width:1240px;margin:0 auto;padding:26px 18px 40px}
-    .top{
-      display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;
-      margin-bottom:16px;
-    }
-    h1{margin:0 0 8px 0;font-size:26px;letter-spacing:-0.2px}
-    .sub{color:var(--muted);font-size:14px;line-height:1.6;max-width:780px}
-    .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .pill{
-      font-size:12px;padding:6px 10px;border-radius:999px;
-      border:1px solid var(--line);background:var(--soft);color:#cbd5e1;
-    }
+/* ranked list */
+.rank{display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:40px minmax(0,1fr) 200px;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:14px;background:#fff}
+.rk.top3{background:var(--paper)}
+.rk .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--line2);color:var(--ink);font-size:15px}
+.rk.top3 .n{background:var(--navy);color:#fff}
+.rk h4{margin:0;color:var(--ink);font-size:15.5px}
+.rk h4 small{font-weight:600;color:var(--muted);font-size:13px;margin-left:6px}
+.rk p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.rk .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{white-space:nowrap;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ivory);color:var(--gold);border:1px solid var(--line)}
+.tag.b{background:#eef6fb;color:var(--blue2);border-color:#d5e8f4}
+.tag.n{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rk .fit{padding:0}
 
-    .grid{
-      display:grid;grid-template-columns:1.18fr .82fr;gap:14px;align-items:start;
-    }
-    @media (max-width: 980px){
-      .grid{grid-template-columns:1fr}
-    }
+/* quotes (univ concerns) */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qt{border:1px solid var(--line2);border-radius:18px;padding:22px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.qt .rk-n{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.08em}
+.qt blockquote{margin:0;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:17.5px;line-height:1.55;letter-spacing:-.02em}
+.qt blockquote:before{content:"\201C";color:var(--gold);margin-right:2px}
+.qt blockquote:after{content:"\201D";color:var(--gold);margin-left:2px}
+.qt p{margin:0;font-size:13.5px;color:var(--text);line-height:1.7}
+.qt .to{margin-top:auto;padding-top:12px;border-top:1px solid var(--line2);font-size:13px;color:var(--blue2);font-weight:700}
 
-    .card{
-      background:linear-gradient(180deg,#111827,#0f172a);
-      border:1px solid var(--line);
-      border-radius:18px;
-      box-shadow:var(--shadow);
-      padding:16px;
-    }
-    .card h2{
-      margin:0 0 10px 0;font-size:16px;letter-spacing:-0.2px;
-    }
+/* curriculum */
+.curri{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;background:rgba(255,255,255,.04);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.curri th,.curri td{padding:13px 16px;text-align:left;font-size:14px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.curri tr:last-child td{border-bottom:0}
+.curri th{font-size:12px;color:var(--gold2);font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.05)}
+.curri td:first-child{font-family:var(--serif);color:var(--gold2);white-space:nowrap;width:76px}
+.curri td b{color:#fff;display:block}
+.curri td span{color:rgba(255,255,255,.65);font-size:13px}
 
-    .progress{
-      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-      padding:10px 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line);
-      margin-bottom:12px;
-    }
-    .bar{
-      flex:1;min-width:160px;height:10px;border-radius:999px;background:#0b1220;
-      border:1px solid var(--line);overflow:hidden;
-    }
-    .bar > i{
-      display:block;height:100%;width:0%;
-      background:linear-gradient(90deg,var(--blue),var(--purple));
-    }
-    .steptext{font-size:12px;color:#cbd5e1}
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tp{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line2);border-radius:16px;padding:18px 18px 16px;background:#fff;transition:border-color .15s,transform .15s var(--ease)}
+a.tp:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tp .tp-c{font-size:12px;font-weight:700;color:var(--gold)}
+.tp b{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:16.5px;line-height:1.45;letter-spacing:-.02em}
+.tp span{font-size:13px;color:var(--muted);line-height:1.55}
+.tp .tp-l{margin-top:auto;padding-top:6px;font-size:12.5px;color:var(--blue2);font-weight:700}
 
-    .qwrap{display:flex;flex-direction:column;gap:10px}
-    .qtitle{
-      font-size:15px;line-height:1.5;
-      padding:12px;border-radius:14px;
-      background:rgba(255,255,255,0.04);
-      border:1px solid var(--line);
-    }
-    .opts{display:grid;gap:10px}
-    .opt{
-      display:flex;gap:10px;align-items:flex-start;
-      padding:12px;border-radius:14px;border:1px solid var(--line);
-      background:rgba(255,255,255,0.03);
-      cursor:pointer;
-      transition:transform .06s ease, border-color .12s ease, background .12s ease;
-      user-select:none;
-    }
-    .opt:hover{transform:translateY(-1px);border-color:#334155;background:rgba(255,255,255,0.05)}
-    .opt input{margin-top:2px}
-    .opt .label{flex:1}
-    .opt .label b{font-weight:700}
-    .opt .hint{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:4px}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:rd;border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.road.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rd{padding:22px 20px;background:#fff;position:relative}
+.rd+.rd{border-left:1px solid var(--line2)}
+.rd small{display:block;font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.06em}
+.rd h4{margin:6px 0 10px;color:var(--ink);font-size:16px}
+.rd ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rd li{font-size:13.5px;line-height:1.55;padding-left:14px;position:relative}
+.rd li:before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pk{border:1px solid var(--line2);border-radius:16px;padding:20px;background:var(--paper)}
+.pk h4{margin:0 0 6px;color:var(--ink);font-size:16px}
+.pk p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+.pk .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.chip.hl{background:var(--navy);color:#fff;border-color:var(--navy)}
+.copybox{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:16px;font:13.5px/1.75 var(--sans);color:var(--text);background:var(--paper)}
+.copy-row{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
 
-    .nav{
-      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-      margin-top:12px;
-    }
-    .btnrow{display:flex;gap:10px;flex-wrap:wrap}
-    button{
-      appearance:none;border:1px solid transparent;border-radius:14px;
-      padding:10px 12px;font-weight:700;cursor:pointer;
-      color:var(--text);background:var(--soft);
-      transition:transform .06s ease, filter .12s ease, background .12s ease, border-color .12s ease;
-    }
-    button:hover{transform:translateY(-1px);filter:brightness(1.05)}
-    .primary{
-      background:linear-gradient(180deg,var(--blue),var(--blue2));
-      border-color:#1e3a8a;
-    }
-    .ghost{
-      background:transparent;border-color:var(--line);color:#cbd5e1;
-    }
+/* final CTA */
+.final{background:linear-gradient(150deg,var(--navy),var(--navy3));border-radius:24px;color:#fff;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;overflow:hidden}
+.final:after{content:"";position:absolute;left:-100px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(rgba(20,136,200,.3),transparent 65%)}
+.final>*{position:relative;z-index:1}
+.final h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,32px);line-height:1.4;letter-spacing:-.03em;margin:14px 0 0}
+.final p{margin:12px 0 0;color:rgba(255,255,255,.7);line-height:1.75;font-size:14.5px}
+.final .svc3{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.final .svc3 span{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(214,193,154,.5);color:var(--gold2)}
+.final-act{display:grid;gap:10px}
+.final-act .btn{width:100%;padding:16px 22px;font-size:16px}
+.contact-line{display:grid;gap:4px;margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.65);text-align:center}
+.contact-line a{color:#fff;font-weight:700}
+.disclaimer{font-size:12.5px;color:var(--muted);line-height:1.7;text-align:center;margin:4px 0 0}
 
-    .kpi{
-      display:grid;grid-template-columns:1fr 1fr;gap:10px;
-    }
-    .box{
-      border:1px solid var(--line);
-      background:rgba(255,255,255,0.03);
-      border-radius:14px;
-      padding:12px;
-    }
-    .box .t{font-size:12px;color:var(--muted)}
-    .box .v{font-size:18px;font-weight:800;margin-top:4px}
+/* footer */
+.foot{background:var(--navy);color:rgba(255,255,255,.55);font-size:12.5px;line-height:1.8}
+.foot-in{padding-top:26px;padding-bottom:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot b{color:#fff}
+.foot a{color:rgba(255,255,255,.85)}
+.foot a:hover{color:#fff}
 
-    .note{
-      color:#b9c3d1;
-      font-size:12.8px;
-      line-height:1.65;
-      border:1px dashed #334155;
-      border-radius:14px;
-      padding:12px;
-      background:rgba(255,255,255,0.02);
-      margin-top:10px;
-    }
+/* toast + mobile bar */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:90;transition:all .25s var(--ease);max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
 
-    .hide{display:none !important}
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .hero-in{grid-template-columns:1fr;grid-template-areas:"txt" "choose" "met";grid-template-rows:auto}
+  .metrics{max-width:720px}
+  .choices{grid-template-columns:1fr 1fr}
+  .quiz-grid{grid-template-columns:minmax(0,1fr) 300px}
+  .rep-grid{grid-template-columns:1fr}
+  .toc{position:static;grid-template-columns:1fr 1fr}
+  .toc nav{display:none}
+  .svc-grid,.quotes{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr 1fr}
+  .road .rd:nth-child(3){border-left:0}
+  .road .rd:nth-child(n+3){border-top:1px solid var(--line2)}
+  .road.three{grid-template-columns:1fr}
+  .road.three .rd{border-left:0}
+  .road.three .rd+.rd{border-top:1px solid var(--line2)}
+}
+@media (max-width:900px){
+  .quiz-grid{grid-template-columns:1fr}
+  .aside{position:static}
+  .aside .panel:not(.panel-dark){display:none}
+  .rep-hero-in{grid-template-columns:1fr}
+  .topics,.picks{grid-template-columns:1fr 1fr}
+  .final{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  :root{--head:60px}
+  body{font-size:14.5px}
+  .logo img{height:32px}
+  .logo-tag{display:none}
+  .tel-txt{display:none}
+  .choices{grid-template-columns:1fr}
+  .choice{padding:22px 20px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric{padding:16px 10px 0 0}
+  .steps3-in{grid-template-columns:1fr}
+  .s3,.s3+.s3{padding:16px 0;border-left:0}
+  .s3+.s3{border-top:1px solid var(--line2)}
+  .qcard{border-radius:20px;min-height:calc(100vh - var(--head) - 96px)}
+  .opts{grid-template-columns:1fr;gap:10px}
+  .opt{padding:15px 16px}
+  .bars{grid-template-columns:1fr}
+  .svc-grid,.quotes,.topics,.picks{grid-template-columns:1fr}
+  .feature-cols{grid-template-columns:1fr}
+  .rk{grid-template-columns:36px minmax(0,1fr);gap:12px}
+  .rk .n{width:36px;height:36px}
+  .rk .fit{grid-column:2}
+  .road{grid-template-columns:1fr}
+  .road .rd{border-left:0!important}
+  .road .rd+.rd{border-top:1px solid var(--line2)}
+  .toc{grid-template-columns:1fr}
+  .toc .cta-mini{display:none}
+  .curri th:nth-child(3),.curri td:nth-child(3){display:none}
+  .sec{border-radius:18px}
+  .rep-kpi b{font-size:15px}
+  .mbar.on{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .mbar .btn{padding:13px 10px}
+  body.has-mbar{padding-bottom:76px}
+  .toast{bottom:92px}
+}
 
-    .report-layout{
-      display:grid;
-      grid-template-columns:330px 1fr;
-      gap:16px;
-      align-items:start;
-    }
-    @media (max-width: 980px){
-      .report-layout{grid-template-columns:1fr}
-    }
-
-    .summary-panel{
-      background:linear-gradient(180deg,var(--summaryBg),#0b1424);
-      border:1px solid var(--summaryLine);
-      border-radius:18px;
-      padding:16px;
-      position:sticky;
-      top:14px;
-      box-shadow:0 14px 28px rgba(0,0,0,.24);
-    }
-    .summary-panel h3{
-      margin:0 0 12px 0;
-      font-size:16px;
-      color:#f3f7ff;
-    }
-    .summary-panel .mini{
-      color:#c9d5e5;
-      font-size:12.8px;
-      line-height:1.7;
-      margin-bottom:12px;
-    }
-
-    .report-area{
-      background:linear-gradient(180deg,var(--reportBg1),var(--reportBg2));
-      border:1px solid #263244;
-      border-radius:20px;
-      padding:16px;
-      box-shadow:0 18px 40px rgba(0,0,0,.24);
-    }
-
-    .report{
-      display:flex;flex-direction:column;gap:14px;
-    }
-    .report-head{
-      border:1px solid #2b3c55;
-      border-radius:16px;
-      padding:18px;
-      background:linear-gradient(180deg, rgba(37,99,235,.16), rgba(124,58,237,.11));
-    }
-    .report-head h3{
-      margin:0;
-      font-size:20px;
-      line-height:1.35;
-    }
-    .report-head p{
-      margin:10px 0 0 0;
-      color:#dbe4f0;
-      line-height:1.7;
-      font-size:14px;
-    }
-
-    .priority-solution-box{
-      margin-top:14px;
-      padding:16px;
-      border-radius:16px;
-      border:2px solid var(--accentBoxLine);
-      background:var(--accentBoxBg);
-      color:var(--accentBoxText);
-      box-shadow:0 10px 22px rgba(59,130,246,.12);
-    }
-    .priority-badge{
-      display:inline-block;
-      padding:6px 10px;
-      border-radius:999px;
-      background:var(--accentBadge);
-      color:#fff;
-      font-size:12px;
-      font-weight:800;
-      margin-bottom:10px;
-    }
-    .priority-name{
-      font-size:24px;
-      font-weight:900;
-      line-height:1.3;
-      color:#111827;
-      letter-spacing:-.2px;
-    }
-    .priority-desc{
-      margin-top:8px;
-      font-size:14px;
-      line-height:1.7;
-      color:#374151;
-      font-weight:700;
-    }
-
-    .section{
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:14px;
-      background:rgba(255,255,255,0.03);
-    }
-    .section h3{
-      margin:0 0 10px 0;font-size:15px;
-    }
-    .section p{
-      margin:0;color:#e3e8ef;font-size:13.8px;line-height:1.7;
-    }
-
-    .issue-strong{
-      margin-top:12px;
-      padding:12px 14px;
-      border-radius:14px;
-      border:1px solid #3b82f6;
-      background:rgba(59,130,246,0.12);
-      color:#eaf2ff;
-      font-size:13.8px;
-      line-height:1.65;
-      font-weight:700;
-    }
-
-    .list{
-      display:grid;gap:10px;margin-top:8px;
-    }
-    .item{
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:12px;
-      background:rgba(255,255,255,0.03);
-    }
-
-    .rank{
-      display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-    }
-    .rank-left{
-      display:flex;gap:10px;align-items:flex-start;
-      min-width:260px;flex:1;
-    }
-    .badge{
-      width:34px;height:34px;border-radius:12px;
-      display:grid;place-items:center;
-      font-weight:800;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,0.06);
-      flex:0 0 34px;
-    }
-    .rank h4{margin:0;font-size:15px}
-    .desc{margin-top:4px;font-size:12.8px;color:#b7c0cd;line-height:1.5}
-
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-    .chip{
-      font-size:12px;color:#d4dbe5;
-      background:var(--chip);
-      border:1px solid var(--line);
-      padding:6px 10px;border-radius:999px;
-    }
-
-    .meter{
-      width:220px;max-width:100%;
-      height:10px;border-radius:999px;
-      background:#0b1220;border:1px solid var(--line);
-      overflow:hidden;
-    }
-    .meter i{display:block;height:100%;width:0%}
-    .g1{background:linear-gradient(90deg,#22c55e,#16a34a)}
-    .g2{background:linear-gradient(90deg,#3b82f6,#2563eb)}
-    .g3{background:linear-gradient(90deg,#a855f7,#7c3aed)}
-    .g4{background:linear-gradient(90deg,#f59e0b,#b45309)}
-    .g5{background:linear-gradient(90deg,#ef4444,#b91c1c)}
-    .g6{background:linear-gradient(90deg,#06b6d4,#0891b2)}
-    .g7{background:linear-gradient(90deg,#84cc16,#65a30d)}
-
-    .priority{
-      display:grid;gap:10px;
-    }
-    .prio{
-      display:flex;gap:10px;align-items:flex-start;
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:12px;
-      background:rgba(255,255,255,0.03);
-    }
-    .prio-num{
-      width:28px;height:28px;border-radius:10px;
-      display:grid;place-items:center;
-      font-weight:800;
-      background:#0b1220;border:1px solid var(--line);
-      flex:0 0 28px;
-    }
-
-    .pick-wrap{
-      display:grid;
-      gap:12px;
-      margin-top:8px;
-    }
-    .pick-card{
-      border:1px solid #334155;
-      border-radius:16px;
-      padding:14px;
-      background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));
-    }
-    .pick-title{
-      font-size:15px;
-      font-weight:800;
-      margin-bottom:6px;
-      color:#f3f6fb;
-    }
-    .pick-desc{
-      color:#d2dae4;
-      font-size:13px;
-      line-height:1.7;
-    }
-    .pick-chiprow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin-top:10px;
-    }
-    .pick-chip{
-      padding:7px 10px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:700;
-      color:#e5edf9;
-      background:#0b1220;
-      border:1px solid #334155;
-    }
-
-    .copybox{
-      width:100%;min-height:190px;resize:vertical;
-      background:#0b1220;color:#e5e7eb;
-      border:1px solid var(--line);border-radius:14px;
-      padding:12px;font-size:12.8px;line-height:1.65;
-    }
-
-    .paper-report{
-      margin-top:18px;
-      background:var(--paper);
-      color:var(--paperText);
-      border:1px solid var(--paperLine);
-      border-radius:18px;
-      padding:18px;
-      box-shadow:0 10px 30px rgba(0,0,0,0.18);
-    }
-    .paper-title{
-      font-size:18px;
-      font-weight:800;
-      margin:0 0 8px 0;
-      color:#111827;
-    }
-    .paper-sub{
-      font-size:13.5px;
-      line-height:1.7;
-      color:#4b5563;
-      margin-bottom:14px;
-      font-weight:600;
-    }
-    .paper-box{
-      border:1px solid #d6dbe3;
-      border-radius:14px;
-      padding:14px;
-      background:#fbfcfe;
-      margin-top:12px;
-    }
-    .paper-box h4{
-      margin:0 0 8px 0;
-      font-size:14px;
-      color:#111827;
-    }
-    .paper-box p{
-      margin:0;
-      font-size:13.5px;
-      line-height:1.75;
-      color:#374151;
-      font-weight:600;
-    }
-    .paper-contact{
-      margin-top:14px;
-      border:1px solid #cfd6df;
-      background:#ffffff;
-      border-radius:14px;
-      padding:14px 16px;
-    }
-    .paper-contact b{
-      display:block;
-      font-size:14px;
-      margin-bottom:8px;
-      color:#111827;
-    }
-    .paper-contact .line{
-      font-size:13.8px;
-      color:#374151;
-      line-height:1.9;
-      font-weight:700;
-    }
-
-    .muted{
-      color:#c5cfdb;
-      font-size:12.8px;
-      line-height:1.7;
-      margin-top:10px;
-    }
-  </style>
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:12px}
+  .head,.foot,.toc,.mbar,.toast,.copy-row,.final-act,.no-print,#intro,#quiz{display:none!important}
+  .rep-grid{display:block;padding:0}
+  .rep-hero,.feature,.final{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sec{box-shadow:none;break-inside:avoid;margin-bottom:12px}
+  .copybox{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>채용문제 진단 및 분석 리포트</h1>
-        <div class="sub">
-          채용담당자가 체크리스트에 응답하면 현재 채용의 병목을 진단하고,
-          <b>LinkedIn 기업용 솔루션</b>뿐 아니라 <b>서치펌 활용 매핑서비스</b>,
-          <b>LinkedIn 기업Page 운영대행</b>까지 함께 추천하는 레포트형 진단 도구입니다.
-        </div>
-        <div class="pillrow">
-          <span class="pill">체크리스트 점수화</span>
-          <span class="pill">문제 유형 자동진단</span>
-          <span class="pill">멀티 솔루션 추천</span>
-          <span class="pill">레포트형 결과</span>
-        </div>
-      </div>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="https://www.hrpoint.co.kr/" target="_blank" rel="noopener" aria-label="HR Point 홈페이지">
+      <img src="data:image/png;base64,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" alt="HR Point LinkedIn Expert" width="160" height="58" />
+      <span class="logo-tag">대학·기업 LinkedIn 진단</span>
+    </a>
+    <div class="head-act">
+      <a class="tel" href="tel:0264054446" aria-label="전화 상담 02-6405-4446">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span class="tel-txt">02-6405-4446</span>
+      </a>
+      <a class="btn btn-navy btn-sm js-inquiry" href="https://www.hrpoint.co.kr/default/customer/customer01.php?sub=01" target="_blank" rel="noopener">문의하기</a>
     </div>
+  </div>
+</header>
 
-    <div class="grid">
-      <div class="card">
-        <div class="progress">
-          <div class="steptext" id="stepText">1 / 18</div>
-          <div class="bar"><i id="barFill"></i></div>
-          <div class="steptext">기업 규모 → 채용 목적 → 병목 진단 → 외부 지원 필요성</div>
-        </div>
-
-        <div id="quiz">
-          <div class="qwrap">
-            <div class="qtitle" id="qTitle"></div>
-            <div class="opts" id="optList"></div>
-          </div>
-
-          <div class="nav">
-            <button class="ghost" id="prevBtn">이전</button>
-            <div class="btnrow">
-              <button class="ghost" id="resetBtn">초기화</button>
-              <button class="primary" id="nextBtn">다음</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="results" class="hide">
-          <div class="report-layout">
-            <aside class="summary-panel">
-              <h3>현재 입력 요약</h3>
-              <div class="mini">최종 보고서 해석 전에 현재 응답 기준을 먼저 확인해 보세요.</div>
-
-              <div class="kpi">
-                <div class="box">
-                  <div class="t">기업 규모</div>
-                  <div class="v" id="kpiCompanyResult">-</div>
-                </div>
-                <div class="box">
-                  <div class="t">연 채용 규모</div>
-                  <div class="v" id="kpiHireResult">-</div>
-                </div>
-                <div class="box">
-                  <div class="t">채용 목적</div>
-                  <div class="v" id="kpiGoalResult">-</div>
-                </div>
-                <div class="box">
-                  <div class="t">핵심 병목</div>
-                  <div class="v" id="kpiBottleneckResult">-</div>
-                </div>
-              </div>
-
-              <div class="note">
-                <b>보고서 해석 포인트</b><br/>
-                • 현재 채용의 병목이 소싱, 공고 운영, 브랜딩, 평가, 시장 맵핑 중 어디에 있는지 확인합니다.<br/>
-                • 최우선 추천 솔루션은 가장 시급한 문제 해결용입니다.<br/>
-                • 하단 경쟁사 Pick 조합은 실제 활용 흐름을 참고하기 위한 예시입니다.
-              </div>
-            </aside>
-
-            <div class="report-area">
-              <div class="report">
-                <div class="report-head">
-                  <h3>채용문제 진단 최종 리포트</h3>
-                  <div class="priority-solution-box">
-                    <div class="priority-badge">최우선 추천 솔루션</div>
-                    <div class="priority-name" id="prioritySolutionName">-</div>
-                    <div class="priority-desc" id="prioritySolutionDesc">-</div>
-                  </div>
-                  <p id="reportSummary"></p>
-                </div>
-
-                <div class="section">
-                  <h3>1. 진단 개요</h3>
-                  <p id="overviewText"></p>
-                </div>
-
-                <div class="section">
-                  <h3>2. 우리회사의 문제점</h3>
-                  <p id="issueText"></p>
-                  <div class="issue-strong">
-                    아래 결과를 신중히 검토하시고 경쟁사에 부족함이 없는 우수인재를 확보하세요.
-                  </div>
-                </div>
-
-                <div class="section">
-                  <h3>3. 추천 솔루션 우선순위</h3>
-                  <div class="list" id="rankList"></div>
-                </div>
-
-                <div class="section">
-                  <h3>4. 권장 조합</h3>
-                  <p id="comboText"></p>
-                </div>
-
-                <div class="section">
-                  <h3>5. 실행 우선순위</h3>
-                  <div class="priority" id="priorityList"></div>
-                </div>
-
-                <div class="section">
-                  <h3>6. 경쟁사 Pick</h3>
-                  <div class="pick-wrap">
-                    <div class="pick-card">
-                      <div class="pick-title">기본조합</div>
-                      <div class="pick-desc">
-                        자체적으로 기업 브랜딩을 운영하면서 직접 소싱과 공고 운영을 병행하는 가장 보편적인 구성입니다.
-                      </div>
-                      <div class="pick-chiprow">
-                        <span class="pick-chip">기업Page 직접운영</span>
-                        <span class="pick-chip">Recruiter 1개</span>
-                        <span class="pick-chip">Job Slot 3개</span>
-                      </div>
-                    </div>
-
-                    <div class="pick-card">
-                      <div class="pick-title">확장조합</div>
-                      <div class="pick-desc">
-                        채용 규모가 커지고 브랜딩 운영 리소스가 부족할 때 많이 검토하는 단계입니다. 운영 효율과 노출 규모를 함께 끌어올릴 수 있습니다.
-                      </div>
-                      <div class="pick-chiprow">
-                        <span class="pick-chip">기업Page 전문운영대행</span>
-                        <span class="pick-chip">Recruiter 2개</span>
-                        <span class="pick-chip">Job Slot 5개</span>
-                      </div>
-                    </div>
-
-                    <div class="pick-card">
-                      <div class="pick-title">고도화조합</div>
-                      <div class="pick-desc">
-                        경쟁사 대비 브랜딩 우위를 만들고, 타겟 광고와 팔로워 확대까지 함께 강화하려는 기업이 검토하는 상위 단계입니다.
-                      </div>
-                      <div class="pick-chiprow">
-                        <span class="pick-chip">기업Page 전문운영대행</span>
-                        <span class="pick-chip">Recruiter 2개 이상</span>
-                        <span class="pick-chip">Job Slot 5개 이상</span>
-                        <span class="pick-chip">Life Page</span>
-                        <span class="pick-chip">타겟 광고</span>
-                        <span class="pick-chip">팔로워 확대</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="section">
-                  <h3>7. 내부 공유용 요약</h3>
-                  <textarea id="copyText" class="copybox" spellcheck="false"></textarea>
-                </div>
-
-                <div class="paper-report">
-                  <div class="paper-title">문의안내 및 제안 검토 가이드</div>
-                  <div class="paper-sub">
-                    본 결과는 현재 응답 내용을 바탕으로 도출된 참고용 진단 리포트입니다.
-                    실제 제안은 채용 직무, 채용 지역, 목표 인원, 포지션 희소성, 운영 리소스에 따라 달라질 수 있으므로
-                    필요 시 별도 상담을 통해 보다 구체적인 제안을 받아보시기 바랍니다.
-                  </div>
-
-                  <div class="paper-box">
-                    <h4>검토 포인트</h4>
-                    <p>
-                      1) 현재 가장 큰 병목이 소싱인지, 공고 운영인지, 브랜딩인지 명확히 구분해 보시기 바랍니다.<br/>
-                      2) 희소 인재 포지션이라면 LinkedIn 솔루션과 함께 시장 맵핑 서비스 검토가 필요할 수 있습니다.<br/>
-                      3) 기업 인지도와 콘텐츠 운영 역량이 부족하다면 LinkedIn 기업Page 운영대행을 함께 고려하는 것이 효과적일 수 있습니다.<br/>
-                      4) 경쟁사에서 많이 활용하는 기본조합과 확장조합을 비교해 보며 우리 회사의 다음 단계를 설정해 보시기 바랍니다.
-                    </p>
-                  </div>
-
-                  <div class="paper-contact">
-                    <b>문의안내</b>
-                    <div class="line">Linkedin Korea Partner</div>
-                    <div class="line">연락처: 02-6405-4446</div>
-                    <div class="line">이메일: help@hrpoint.co.kr</div>
-                    <div class="line">견적 확인: https://tool.linkedinkorea.com/solution/</div>
-                  </div>
-                </div>
-
-                <div class="nav">
-                  <button class="ghost" id="backToQuizBtn">질문 다시보기</button>
-                  <div class="btnrow">
-                    <button class="ghost" id="copyBtn">요약 복사</button>
-                    <button class="primary" id="quoteBtn">견적서 도구로 이동</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<main>
+<!-- ================= INTRO ================= -->
+<section id="intro" class="screen">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">Free Diagnosis Report</span>
+        <h1>우리 조직에 필요한<br><em>LinkedIn 전략과 교육</em>,<br>3분 진단으로 확인하세요.</h1>
+        <p class="hero-lead">대학은 학생들의 취업 고민과 필요한 교육 프로그램을, 기업은 채용 병목과 LinkedIn 솔루션 조합을 진단합니다. 응답을 마치면 교육 · 컨설팅 · 브랜딩 운영대행까지 연결되는 맞춤 리포트를 바로 받아보실 수 있습니다.</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metrics">
+          <div class="metric"><strong>7<small>년</small></strong><span>LinkedIn 공식파트너 경력</span></div>
+          <div class="metric"><strong>1만<small>회+</small></strong><span>대학·기관 특강 노하우</span></div>
+          <div class="metric"><strong>10만<small>명+</small></strong><span>취업·커리어 컨설팅 경험</span></div>
+          <div class="metric"><strong>1,900<small>+</small></strong><span>국내 기업 커뮤니케이션</span></div>
         </div>
       </div>
-
-      <div class="card" id="sidePanel">
-        <h2>현재 입력 요약</h2>
-        <div class="kpi">
-          <div class="box">
-            <div class="t">기업 규모</div>
-            <div class="v" id="kpiCompany">-</div>
-          </div>
-          <div class="box">
-            <div class="t">연 채용 규모</div>
-            <div class="v" id="kpiHire">-</div>
-          </div>
-          <div class="box">
-            <div class="t">채용 목적</div>
-            <div class="v" id="kpiGoal">-</div>
-          </div>
-          <div class="box">
-            <div class="t">핵심 병목</div>
-            <div class="v" id="kpiBottleneck">-</div>
-          </div>
-        </div>
-
-        <div class="note">
-          <b>추천 범위</b><br/>
-          • LinkedIn Recruiter<br/>
-          • LinkedIn Job Slot<br/>
-          • AI Hiring Assistant<br/>
-          • Life Page<br/>
-          • LTI<br/>
-          • 서치펌 활용 매핑서비스<br/>
-          • LinkedIn 기업Page 운영대행
-        </div>
-
-        <div class="note">
-          <b>진단 로직</b><br/>
-          기업의 규모, 채용 규모, 채용 목적, 소싱 난이도, 공고 운영, 브랜딩 필요성,
-          후보자 매핑 필요성, 내부 운영 리소스 등을 기준으로 점수화하여
-          가장 적합한 솔루션 조합을 추천합니다.
-        </div>
-
-        <div class="note">
-          <b>안내</b><br/>
-          본 결과는 참고용 진단 리포트이며, 실제 제안은 직무 수, 지역, 채용 시급도,
-          시장 난이도, 운영 리소스에 따라 달라질 수 있습니다.
+      <div class="hero-choose">
+        <p class="choose-h">진단 대상을 선택해 주세요</p>
+        <div class="choices">
+          <button type="button" class="choice" data-mode="univ">
+            <div class="choice-top">
+              <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3.3 2 8.7 2 12 0v-5"/><path d="M22 10v6"/></svg></span>
+              <div><small>For Universities</small><h2>대학 · 학생 취업교육 진단</h2></div>
+            </div>
+            <p>학생들이 무엇을 가장 고민하는지 진단하고, 특강 주제와 온라인 취업캠프 등 장기 교육 프로그램을 우선순위로 추천합니다.</p>
+            <div class="choice-tags"><span>학생 고민 분석</span><span>온라인 취업캠프</span><span>특강 주제 추천</span><span>연간 로드맵</span></div>
+            <div class="choice-foot"><span>17문항 · 약 3분</span><b>대학 진단 시작 <span class="arrow">&rarr;</span></b></div>
+          </button>
+          <button type="button" class="choice" data-mode="corp">
+            <div class="choice-top">
+              <span class="choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+              <div><small>For Companies</small><h2>기업 · 채용 브랜딩 진단</h2></div>
+            </div>
+            <p>채용의 병목을 진단해 LinkedIn 솔루션 조합과 함께 교육 · 컨설팅 · 기업페이지 운영대행 중 필요한 지원을 제안합니다.</p>
+            <div class="choice-tags"><span>채용 병목 진단</span><span>LinkedIn 솔루션</span><span>브랜딩 운영대행</span><span>실행 로드맵</span></div>
+            <div class="choice-foot"><span>19문항 · 약 4분</span><b>기업 진단 시작 <span class="arrow">&rarr;</span></b></div>
+          </button>
         </div>
       </div>
     </div>
   </div>
-
-  <script>
-    const SOL = {
-      R: {
-        name: "Recruiter",
-        short: "소싱·서칭",
-        desc: "직접 후보자를 발굴하고 컨택하는 아웃바운드 중심의 핵심 솔루션입니다."
-      },
-      J: {
-        name: "Job Slot",
-        short: "채용 공고",
-        desc: "다수 공고 운영, 상시 채용, 인바운드 지원자 확대에 적합한 솔루션입니다."
-      },
-      A: {
-        name: "AI Hiring Assistant",
-        short: "AI 평가·추천",
-        desc: "지원자 검토, 우선순위 정리, 추천 자동화를 통해 검토 시간을 줄이는 솔루션입니다."
-      },
-      L: {
-        name: "Life Page",
-        short: "채용 브랜딩",
-        desc: "기업 스토리와 EVP를 효과적으로 전달하여 지원 전환율과 브랜드 매력을 높이는 솔루션입니다."
-      },
-      T: {
-        name: "LTI",
-        short: "인사이트·분석",
-        desc: "경쟁사, 시장, 인재풀, 스킬 흐름 분석을 통해 전략적 채용 의사결정을 지원합니다."
-      },
-      M: {
-        name: "서치펌 활용 매핑서비스",
-        short: "시장 맵핑",
-        desc: "희소 포지션, 특정 산업/직무, 시니어 인재군에 대해 실제 시장 맵을 정리하고 타깃 인재군을 구조화하는 서비스입니다."
-      },
-      P: {
-        name: "LinkedIn 기업Page 운영대행",
-        short: "Page 운영대행",
-        desc: "LinkedIn 기업 Page의 콘텐츠 기획·운영을 지원하여 기업 브랜딩과 채용 유입 기반을 강화하는 서비스입니다."
-      }
-    };
-
-    const QUESTIONS = [
-      {
-        id:"companySize",
-        title:"1) 귀사 규모(재직자 수)는 어느 정도인가요?",
-        opts:[
-          { label:"1~50명", hint:"초기 조직/스타트업", val:"1~50명", w:{J:1,R:1,L:1,P:1} },
-          { label:"51~200명", hint:"성장기 조직", val:"51~200명", w:{J:2,R:2,L:2,P:1,A:1} },
-          { label:"201~1,000명", hint:"중견/대기업", val:"201~1,000명", w:{J:2,R:3,L:2,A:2,T:1,P:1} },
-          { label:"1,000명 이상", hint:"대기업/그룹", val:"1,000명+", w:{J:2,R:3,L:3,A:2,T:2,P:1} }
-        ]
-      },
-      {
-        id:"hireVolume",
-        title:"2) 연간 채용 규모(전체 채용 TO)는?",
-        opts:[
-          { label:"1~10명", hint:"핵심 인재 위주 채용", val:"1~10명", w:{R:2,M:1} },
-          { label:"11~30명", hint:"정기/상시 혼합", val:"11~30명", w:{R:2,J:2,A:1} },
-          { label:"31~100명", hint:"다수 직무 동시 채용", val:"31~100명", w:{R:2,J:3,A:2,L:1,T:1} },
-          { label:"100명 이상", hint:"대규모/상시 채용", val:"100명+", w:{R:2,J:3,A:3,L:2,T:2,P:1} }
-        ]
-      },
-      {
-        id:"goal",
-        title:"3) 이번 채용에서 가장 중요한 목적은 무엇인가요?",
-        opts:[
-          { label:"빠른 충원", hint:"타임투필 단축이 최우선", val:"속도", w:{A:3,J:2,R:1} },
-          { label:"우수 인재 확보", hint:"지원자 수보다 적합도와 품질이 중요", val:"품질", w:{R:3,A:2,M:2,T:1} },
-          { label:"지원자 풀 확대", hint:"지원량과 유입 확대가 필요", val:"풀 확대", w:{J:3,L:2,P:2} },
-          { label:"시장/전략 정교화", hint:"경쟁사/시장 데이터 기반 의사결정이 중요", val:"전략", w:{T:3,M:2,R:1} }
-        ]
-      },
-      {
-        id:"sourcingDifficulty",
-        title:"4) 원하는 후보자를 직접 찾는 것(소싱)은 얼마나 어려운가요?",
-        opts:[
-          { label:"크게 어렵지 않다", hint:"후보자 풀을 어느 정도 확보 가능", val:"낮음", w:{J:1} },
-          { label:"가끔 어렵다", hint:"일부 직무만 어려움", val:"중간", w:{R:2} },
-          { label:"대부분 어렵다", hint:"핵심 포지션의 발굴이 상시 이슈", val:"높음", w:{R:3,M:2} },
-          { label:"매우 어렵다", hint:"희소 직무/시니어/특정 산업 인재가 필요", val:"매우 높음", w:{R:4,M:4,T:1} }
-        ]
-      },
-      {
-        id:"outboundNeed",
-        title:"5) 후보자에게 직접 메시지/접촉(아웃바운드)이 필요한가요?",
-        opts:[
-          { label:"거의 필요 없다", hint:"인바운드 지원자 중심", val:"낮음", w:{J:2,L:1} },
-          { label:"가끔 필요하다", hint:"일부 포지션만 직접 접촉", val:"중간", w:{R:2} },
-          { label:"자주 필요하다", hint:"핵심 포지션 다수가 아웃바운드 필요", val:"높음", w:{R:3,M:2} }
-        ]
-      },
-      {
-        id:"jobPosting",
-        title:"6) 다수의 공고를 동시에 운영하거나 상시 모집이 많은 편인가요?",
-        opts:[
-          { label:"아니다", hint:"공고 수가 적음", val:"낮음", w:{} },
-          { label:"보통이다", hint:"분기/반기 단위 운영", val:"중간", w:{J:2,L:1} },
-          { label:"그렇다", hint:"상시 또는 다수 공고를 꾸준히 운영", val:"높음", w:{J:3,A:1,L:1} }
-        ]
-      },
-      {
-        id:"applicantVolume",
-        title:"7) 현재 지원자 수(인바운드)는 충분한가요?",
-        opts:[
-          { label:"부족하다", hint:"지원 유입이 약함", val:"부족", w:{J:3,L:2,P:2} },
-          { label:"보통이다", hint:"일부 직무는 괜찮으나 편차 있음", val:"보통", w:{J:2,L:1} },
-          { label:"많다", hint:"유입은 충분하나 선별이 부담", val:"많음", w:{A:3} }
-        ]
-      },
-      {
-        id:"screeningPain",
-        title:"8) 서류 검토/후보자 평가에 시간이 과도하게 소요되나요?",
-        opts:[
-          { label:"아니다", hint:"현재 운영이 원활함", val:"낮음", w:{} },
-          { label:"가끔 그렇다", hint:"특정 채용에서 병목", val:"중간", w:{A:2} },
-          { label:"상시 그렇다", hint:"검토량이 많아 선별이 가장 큰 병목", val:"높음", w:{A:4,J:1} }
-        ]
-      },
-      {
-        id:"brandNeed",
-        title:"9) 기업 인지도/고용브랜드가 채용 성과에 영향을 주고 있나요?",
-        opts:[
-          { label:"영향이 적다", hint:"브랜드 측면이 큰 이슈는 아님", val:"낮음", w:{} },
-          { label:"어느 정도 있다", hint:"직무에 따라 편차가 있음", val:"중간", w:{L:2,P:2} },
-          { label:"영향이 크다", hint:"지원자 설득과 인지도 제고가 필요", val:"높음", w:{L:4,P:4,J:1} }
-        ]
-      },
-      {
-        id:"insightNeed",
-        title:"10) 경쟁사/시장 인력 데이터 분석이 필요한가요?",
-        opts:[
-          { label:"거의 필요 없다", hint:"내부 기준으로 운영 가능", val:"낮음", w:{} },
-          { label:"가끔 필요하다", hint:"전략 수립 시 참고 필요", val:"중간", w:{T:2,M:1} },
-          { label:"매우 필요하다", hint:"시장 맵, 경쟁사, 인재군 파악이 중요", val:"높음", w:{T:4,M:3} }
-        ]
-      },
-      {
-        id:"positionScarcity",
-        title:"11) 채용하려는 포지션은 시장에서 얼마나 희소한 편인가요?",
-        opts:[
-          { label:"일반적이다", hint:"대체 가능한 후보군이 있음", val:"낮음", w:{J:1} },
-          { label:"다소 희소하다", hint:"경력/산업 조건이 까다로움", val:"중간", w:{R:2,M:2,T:1} },
-          { label:"매우 희소하다", hint:"특정 기업군/경쟁사 중심으로만 존재", val:"높음", w:{R:3,M:4,T:2} }
-        ]
-      },
-      {
-        id:"mappingNeed",
-        title:"12) 실제 타깃 기업/후보군을 구조화한 ‘인재 맵핑’이 필요한가요?",
-        opts:[
-          { label:"필요 없다", hint:"대략적인 타깃만 있으면 됨", val:"낮음", w:{} },
-          { label:"검토 중이다", hint:"일부 포지션에서만 필요", val:"중간", w:{M:2,T:1} },
-          { label:"반드시 필요하다", hint:"시장 전체를 구조화해서 접근해야 함", val:"높음", w:{M:5,T:2,R:1} }
-        ]
-      },
-      {
-        id:"internalResearch",
-        title:"13) 내부에서 리서치/소싱을 전담할 여력이 충분한가요?",
-        opts:[
-          { label:"충분하다", hint:"내부 인력으로 대응 가능", val:"충분", w:{R:1} },
-          { label:"보통이다", hint:"일부는 외부 지원이 있으면 좋음", val:"보통", w:{R:1,M:1,P:1} },
-          { label:"부족하다", hint:"외부 지원/대행이 필요", val:"부족", w:{M:3,P:3,A:1} }
-        ]
-      },
-      {
-        id:"pageStatus",
-        title:"14) 현재 LinkedIn 기업 Page 운영 상태는 어떤가요?",
-        opts:[
-          { label:"거의 운영하지 않는다", hint:"페이지는 있으나 관리가 미흡", val:"미흡", w:{P:4,L:2} },
-          { label:"가끔만 운영한다", hint:"정기성/콘텐츠 품질이 불안정", val:"보통", w:{P:3,L:2} },
-          { label:"정기적으로 잘 운영한다", hint:"내부 운영 체계가 있음", val:"운영중", w:{L:1} }
-        ]
-      },
-      {
-        id:"contentCapacity",
-        title:"15) 채용 브랜딩용 콘텐츠를 꾸준히 만들 내부 리소스가 있나요?",
-        opts:[
-          { label:"충분하다", hint:"내부 제작 역량이 있음", val:"충분", w:{L:1} },
-          { label:"조금 부족하다", hint:"기획/제작이 들쭉날쭉함", val:"부족", w:{P:2,L:1} },
-          { label:"매우 부족하다", hint:"운영대행이 더 적합할 수 있음", val:"매우 부족", w:{P:4,L:1} }
-        ]
-      },
-      {
-        id:"evpNeed",
-        title:"16) 기업 브랜딩/EVP 메시지 정리가 필요한 상태인가요?",
-        opts:[
-          { label:"아니다", hint:"메시지가 이미 정리되어 있음", val:"낮음", w:{} },
-          { label:"일부 필요하다", hint:"직무/타깃별 메시지 정리가 필요", val:"중간", w:{L:2,P:2} },
-          { label:"매우 필요하다", hint:"대외적으로 무엇을 강조할지부터 정리 필요", val:"높음", w:{L:3,P:4} }
-        ]
-      },
-      {
-        id:"processMaturity",
-        title:"17) 현재 채용 운영 성숙도는 어떤가요?",
-        opts:[
-          { label:"수기/엑셀 중심", hint:"프로세스 표준화가 약함", val:"낮음", w:{A:2,J:1,P:1} },
-          { label:"기본 ATS 사용", hint:"일부 자동화는 가능", val:"중간", w:{A:2} },
-          { label:"상당히 체계적이다", hint:"운영 프로세스가 정리되어 있음", val:"높음", w:{R:1,T:1} }
-        ]
-      },
-      {
-        id:"urgency",
-        title:"18) 현재 채용의 긴급도는 어느 정도인가요?",
-        opts:[
-          { label:"여유 있다", hint:"전략·브랜딩까지 병행 가능", val:"낮음", w:{T:1,L:1,P:1} },
-          { label:"보통이다", hint:"소싱과 공고 운영을 균형 있게 봐야 함", val:"중간", w:{R:2,J:2,A:1} },
-          { label:"매우 급하다", hint:"빠른 충원과 검토 속도가 중요", val:"높음", w:{A:3,J:2,R:1} }
-        ]
-      }
-    ];
-
-    const state = {
-      idx: 0,
-      answers: {},
-      scores: {R:0,J:0,A:0,L:0,T:0,M:0,P:0},
-      meta: {
-        companySize: "-",
-        hireVolume: "-",
-        goal: "-",
-        bottleneck: "-"
-      }
-    };
-
-    const $ = id => document.getElementById(id);
-
-    const qTitle = $("qTitle");
-    const optList = $("optList");
-    const prevBtn = $("prevBtn");
-    const nextBtn = $("nextBtn");
-    const resetBtn = $("resetBtn");
-    const stepText = $("stepText");
-    const barFill = $("barFill");
-
-    const quiz = $("quiz");
-    const results = $("results");
-    const sidePanel = $("sidePanel");
-
-    const kpiCompany = $("kpiCompany");
-    const kpiHire = $("kpiHire");
-    const kpiGoal = $("kpiGoal");
-    const kpiBottleneck = $("kpiBottleneck");
-
-    const kpiCompanyResult = $("kpiCompanyResult");
-    const kpiHireResult = $("kpiHireResult");
-    const kpiGoalResult = $("kpiGoalResult");
-    const kpiBottleneckResult = $("kpiBottleneckResult");
-
-    const reportSummary = $("reportSummary");
-    const overviewText = $("overviewText");
-    const issueText = $("issueText");
-    const rankList = $("rankList");
-    const comboText = $("comboText");
-    const priorityList = $("priorityList");
-    const copyText = $("copyText");
-    const prioritySolutionName = $("prioritySolutionName");
-    const prioritySolutionDesc = $("prioritySolutionDesc");
-
-    const backToQuizBtn = $("backToQuizBtn");
-    const copyBtn = $("copyBtn");
-    const quoteBtn = $("quoteBtn");
-
-    function clamp(n, min, max){
-      return Math.max(min, Math.min(max, n));
-    }
-
-    function calcScores(){
-      const s = {R:0,J:0,A:0,L:0,T:0,M:0,P:0};
-      for(const q of QUESTIONS){
-        const idx = state.answers[q.id];
-        if(idx === undefined) continue;
-        const opt = q.opts[idx];
-        const w = opt.w || {};
-        Object.keys(s).forEach(key => {
-          s[key] += (w[key] || 0);
-        });
-      }
-      state.scores = s;
-    }
-
-    function updateMeta(){
-      const getVal = (qid) => {
-        const q = QUESTIONS.find(x => x.id === qid);
-        const ai = state.answers[qid];
-        return (q && ai !== undefined) ? q.opts[ai].val : "-";
-      };
-
-      state.meta.companySize = getVal("companySize");
-      state.meta.hireVolume = getVal("hireVolume");
-      state.meta.goal = getVal("goal");
-      state.meta.bottleneck = deriveBottleneck();
-
-      kpiCompany.textContent = state.meta.companySize;
-      kpiHire.textContent = state.meta.hireVolume;
-      kpiGoal.textContent = state.meta.goal;
-      kpiBottleneck.textContent = state.meta.bottleneck;
-
-      if(kpiCompanyResult) kpiCompanyResult.textContent = state.meta.companySize;
-      if(kpiHireResult) kpiHireResult.textContent = state.meta.hireVolume;
-      if(kpiGoalResult) kpiGoalResult.textContent = state.meta.goal;
-      if(kpiBottleneckResult) kpiBottleneckResult.textContent = state.meta.bottleneck;
-    }
-
-    function deriveBottleneck(){
-      const focusWeights = {
-        sourcingDifficulty: "소싱",
-        screeningPain: "평가",
-        brandNeed: "브랜딩",
-        insightNeed: "시장분석",
-        mappingNeed: "맵핑",
-        pageStatus: "페이지운영"
-      };
-
-      const arr = [];
-      Object.keys(focusWeights).forEach(id => {
-        const q = QUESTIONS.find(x => x.id === id);
-        const ai = state.answers[id];
-        if(!q || ai === undefined) return;
-        const opt = q.opts[ai];
-        const intensity = Object.values(opt.w || {}).reduce((a,b) => a+b, 0);
-        arr.push({label: focusWeights[id], intensity});
-      });
-
-      if(!arr.length) return "-";
-      arr.sort((a,b)=>b.intensity-a.intensity);
-      return arr[0].label;
-    }
-
-    function progressPct(){
-      return clamp((state.idx / (QUESTIONS.length - 1)) * 100, 0, 100);
-    }
-
-    function renderQuestion(){
-      const q = QUESTIONS[state.idx];
-      stepText.textContent = `${state.idx + 1} / ${QUESTIONS.length}`;
-      barFill.style.width = `${progressPct()}%`;
-
-      qTitle.textContent = q.title;
-      optList.innerHTML = "";
-
-      const picked = state.answers[q.id];
-
-      q.opts.forEach((o, i) => {
-        const label = document.createElement("label");
-        label.className = "opt";
-        label.innerHTML = `
-          <input type="radio" name="opt" ${picked === i ? "checked" : ""} />
-          <div class="label">
-            <b>${o.label}</b>
-            <div class="hint">${o.hint || ""}</div>
-          </div>
-        `;
-        label.addEventListener("click", () => {
-          state.answers[q.id] = i;
-          updateMeta();
-          renderQuestion();
-        });
-        optList.appendChild(label);
-      });
-
-      prevBtn.disabled = state.idx === 0;
-      nextBtn.textContent = state.idx === QUESTIONS.length - 1 ? "결과 보기" : "다음";
-    }
-
-    function getMaxPossible(){
-      const keys = {R:0,J:0,A:0,L:0,T:0,M:0,P:0};
-      QUESTIONS.forEach(q => {
-        Object.keys(keys).forEach(k => {
-          let maxW = 0;
-          q.opts.forEach(o => {
-            maxW = Math.max(maxW, (o.w && o.w[k]) || 0);
-          });
-          keys[k] += maxW;
-        });
-      });
-      return keys;
-    }
-
-    function getPainSummary(scores){
-      const pains = [];
-      if(scores.R >= 8) pains.push("핵심 인재 소싱/서칭의 난이도가 높습니다");
-      if(scores.J >= 8) pains.push("공고 운영과 지원자 유입 확대가 필요합니다");
-      if(scores.A >= 7) pains.push("후보자 검토·선별 속도 개선이 필요합니다");
-      if(scores.L >= 7) pains.push("채용 브랜딩과 기업 메시지 강화가 필요합니다");
-      if(scores.T >= 6) pains.push("시장/경쟁사 인사이트 기반 전략 수립이 필요합니다");
-      if(scores.M >= 6) pains.push("희소 인재군에 대한 시장 맵핑이 중요합니다");
-      if(scores.P >= 6) pains.push("LinkedIn 기업 Page 운영 체계 보완이 필요합니다");
-
-      return pains.length ? pains : ["현재 진단 기준으로는 일부 영역 중심의 선택적 개선이 적합합니다."];
-    }
-
-    function buildRecommendations(){
-      calcScores();
-
-      const maxPossible = getMaxPossible();
-      const ranked = Object.keys(SOL).map(key => {
-        const raw = state.scores[key];
-        const max = maxPossible[key] || 1;
-        const pct = Math.round((raw / max) * 100);
-        return { key, raw, pct: clamp(pct, 0, 100) };
-      }).sort((a,b)=>b.raw-a.raw);
-
-      const pains = getPainSummary(state.scores);
-      const top3 = ranked.slice(0,3);
-      const primary = top3[0]?.key;
-      const secondary = top3[1]?.key;
-      const tertiary = top3[2]?.key;
-
-      let combo = "";
-      if(primary === "R" && top3.some(x=>x.key==="A")){
-        combo = "핵심 후보자 직접 소싱이 중요한 상황입니다. Recruiter를 중심으로 운영하고, 검토 속도 병목이 있다면 AI Hiring Assistant를 함께 검토하는 구성이 적합합니다.";
-      } else if(primary === "J" && top3.some(x=>x.key==="L")){
-        combo = "지원자 유입 확대와 브랜딩 개선이 함께 필요한 상황입니다. Job Slot으로 공고 노출을 확보하고 Life Page 또는 LinkedIn 기업Page 운영대행을 결합하는 구성이 효과적입니다.";
-      } else if(primary === "M"){
-        combo = "희소 인재군 또는 특정 산업군에 대한 시장 맵핑이 중요한 상황입니다. 서치펌 활용 매핑서비스로 타깃 인재 구조를 먼저 정리한 뒤, Recruiter 또는 LTI와 연계하는 구성이 적합합니다.";
-      } else if(primary === "P"){
-        combo = "LinkedIn 기업 Page의 운영 체계 자체가 중요한 과제로 보입니다. LinkedIn 기업Page 운영대행을 통해 콘텐츠/운영 구조를 먼저 세우고, 이후 Life Page나 Job Slot과 연계하는 방식이 적합합니다.";
-      } else if(primary === "T"){
-        combo = "시장 및 경쟁사 분석이 선행되어야 하는 상황입니다. LTI 기반으로 전략을 정리하고, 이후 Recruiter 또는 서치펌 활용 매핑서비스와 연결하는 접근이 적합합니다.";
-      } else {
-        combo = `${SOL[primary].name} 중심으로 시작하되, ${secondary ? SOL[secondary].name : "보조 솔루션"}를 함께 검토하는 조합이 적합합니다.`;
-      }
-
-      const priorities = [];
-      priorities.push({
-        title:`1차 우선 도입: ${SOL[primary].name}`,
-        desc:`현재 응답 기준 가장 큰 병목과 직접 연결된 솔루션입니다. ${SOL[primary].desc}`
-      });
-      if(secondary){
-        priorities.push({
-          title:`2차 보완: ${SOL[secondary].name}`,
-          desc:`1차 솔루션만으로 해결되지 않는 영역을 보완하는 역할입니다. ${SOL[secondary].desc}`
-        });
-      }
-      if(tertiary){
-        priorities.push({
-          title:`3차 확장: ${SOL[tertiary].name}`,
-          desc:`채용 성과를 한 단계 끌어올리기 위한 확장 옵션입니다. ${SOL[tertiary].desc}`
-        });
-      }
-
-      return { ranked, pains, combo, priorities };
-    }
-
-    function meterClassByKey(key){
-      return {
-        R:"g2", J:"g1", A:"g3", L:"g4", T:"g5", M:"g6", P:"g7"
-      }[key] || "g2";
-    }
-
-    function makeOverviewText(){
-      return `본 진단은 기업 규모(${state.meta.companySize}), 연 채용 규모(${state.meta.hireVolume}), 채용 목적(${state.meta.goal})과 함께 소싱 난이도, 공고 운영 구조, 평가 병목, 시장 맵핑 필요성, LinkedIn Page 운영 수준까지 종합적으로 반영하여 작성되었습니다. 현재 기준 핵심 병목은 '${state.meta.bottleneck}' 영역으로 판단됩니다.`;
-    }
-
-    function makeSummaryText(rec){
-      const top = rec.ranked.slice(0,5).map((r,i)=>{
-        return `${i+1}. ${SOL[r.key].name} (${SOL[r.key].short}) - 적합도 ${r.pct}%`;
-      }).join("\n");
-
-      const priority = rec.priorities.map((p,i)=>`${i+1}) ${p.title}\n   - ${p.desc}`).join("\n");
-
-      return `[채용문제 진단 및 분석 리포트]
-
-[기본 정보]
-- 기업 규모: ${state.meta.companySize}
-- 연 채용 규모: ${state.meta.hireVolume}
-- 채용 목적: ${state.meta.goal}
-- 핵심 병목: ${state.meta.bottleneck}
-
-[최우선 추천 솔루션]
-- ${rec.ranked[0] ? SOL[rec.ranked[0].key].name : "-"}
-
-[우리회사의 문제점]
-${rec.pains.map(x=>`- ${x}`).join("\n")}
-
-[안내 메시지]
-- 아래 결과를 신중히 검토하시고 경쟁사에 부족함이 없는 우수인재를 확보하세요.
-
-[추천 솔루션 우선순위]
-${top}
-
-[권장 조합]
-${rec.combo}
-
-[실행 우선순위]
-${priority}
-
-[경쟁사 Pick]
-1) 기본조합: 기업Page 직접운영 + Recruiter 1개 + Job Slot 3개
-2) 확장조합: 기업Page 전문운영대행 + Recruiter 2개 + Job Slot 5개
-3) 고도화조합: 기업Page 전문운영대행 + Recruiter 2개 이상 + Job Slot 5개 이상 + Life Page + 타겟 광고 + 팔로워 확대
-
-문의안내:
-Linkedin Korea Partner
-02-6405-4446
-help@hrpoint.co.kr
-
-견적 확인:
-https://tool.linkedinkorea.com/solution/
-`;
-    }
-
-    function showResults(){
-      const answered = Object.keys(state.answers).length;
-      if(answered < QUESTIONS.length){
-        alert(`아직 답하지 않은 질문이 있습니다. (${answered}/${QUESTIONS.length})`);
-        return;
-      }
-
-      const rec = buildRecommendations();
-      const top = rec.ranked[0];
-
-      prioritySolutionName.textContent = top ? SOL[top.key].name : "-";
-      prioritySolutionDesc.textContent = top ? SOL[top.key].desc : "-";
-      reportSummary.textContent = top
-        ? `현재 응답 기준 가장 우선적으로 검토할 솔루션은 ${SOL[top.key].name}입니다. 단일 솔루션보다 상위 2~3개 조합으로 접근하는 것이 실제 채용 성과 개선에 더 효과적입니다.`
-        : "";
-
-      overviewText.textContent = makeOverviewText();
-      issueText.innerHTML = rec.pains.map(x => `• ${x}`).join("<br>");
-
-      rankList.innerHTML = "";
-      rec.ranked.forEach((r, idx) => {
-        const item = document.createElement("div");
-        item.className = "item";
-        item.innerHTML = `
-          <div class="rank">
-            <div class="rank-left">
-              <div class="badge">${idx+1}</div>
-              <div>
-                <h4>${SOL[r.key].name} <span style="color:#bac4d2;font-weight:700">· ${SOL[r.key].short}</span></h4>
-                <div class="desc">${SOL[r.key].desc}</div>
-                <div class="chips">
-                  ${idx < 3 ? '<span class="chip">우선 추천</span>' : ''}
-                  <span class="chip">적합도 ${r.pct}%</span>
-                  <span class="chip">점수 ${r.raw}</span>
-                </div>
-              </div>
-            </div>
-            <div class="meter">
-              <i class="${meterClassByKey(r.key)}" style="width:${r.pct}%"></i>
-            </div>
-          </div>
-        `;
-        rankList.appendChild(item);
-      });
-
-      comboText.textContent = rec.combo;
-
-      priorityList.innerHTML = "";
-      rec.priorities.forEach((p, i) => {
-        const row = document.createElement("div");
-        row.className = "prio";
-        row.innerHTML = `
-          <div class="prio-num">${i+1}</div>
-          <div>
-            <div style="font-weight:800;margin-bottom:4px">${p.title}</div>
-            <div style="font-size:13px;line-height:1.65;color:#e0e6ee">${p.desc}</div>
-          </div>
-        `;
-        priorityList.appendChild(row);
-      });
-
-      copyText.value = makeSummaryText(rec);
-
-      updateMeta();
-      quiz.classList.add("hide");
-      results.classList.remove("hide");
-      sidePanel.classList.add("hide");
-      window.scrollTo({top:0, behavior:"smooth"});
-    }
-
-    function nextStep(){
-      const q = QUESTIONS[state.idx];
-      if(state.answers[q.id] === undefined){
-        alert("먼저 하나를 선택해 주세요.");
-        return;
-      }
-
-      if(state.idx === QUESTIONS.length - 1){
-        showResults();
-        return;
-      }
-
-      state.idx++;
-      renderQuestion();
-    }
-
-    function prevStep(){
-      if(state.idx > 0){
-        state.idx--;
-        renderQuestion();
-      }
-    }
-
-    function resetAll(){
-      state.idx = 0;
-      state.answers = {};
-      state.scores = {R:0,J:0,A:0,L:0,T:0,M:0,P:0};
-      state.meta = {companySize:"-", hireVolume:"-", goal:"-", bottleneck:"-"};
-      updateMeta();
-      results.classList.add("hide");
-      quiz.classList.remove("hide");
-      sidePanel.classList.remove("hide");
-      renderQuestion();
-      window.scrollTo({top:0, behavior:"smooth"});
-    }
-
-    prevBtn.addEventListener("click", prevStep);
-    nextBtn.addEventListener("click", nextStep);
-    resetBtn.addEventListener("click", resetAll);
-
-    backToQuizBtn.addEventListener("click", () => {
-      results.classList.add("hide");
-      quiz.classList.remove("hide");
-      sidePanel.classList.remove("hide");
-      window.scrollTo({top:0, behavior:"smooth"});
+  <div class="steps3">
+    <div class="wrap steps3-in">
+      <div class="s3"><i>01</i><div><b>대상 선택 · 문항 응답</b><span>대학 또는 기업을 선택하고 현재 상황에 가장 가까운 답을 고릅니다.</span></div></div>
+      <div class="s3"><i>02</i><div><b>영역별 자동 진단</b><span>응답을 점수화해 핵심 고민과 병목 영역을 분석합니다.</span></div></div>
+      <div class="s3"><i>03</i><div><b>맞춤 리포트 · 상담 연결</b><span>추천 프로그램과 실행 로드맵을 확인하고 바로 문의할 수 있습니다.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="screen quiz-screen hide">
+  <div class="wrap quiz-top">
+    <div class="crumb"><span class="pill" id="modePill">대학 진단</span><span id="modeDesc"></span></div>
+  </div>
+  <div class="wrap quiz-grid">
+    <div class="qcard">
+      <div class="prog">
+        <div class="prog-bar"><i id="progFill"></i></div>
+        <div class="prog-num" id="progNum">1 <span>/ 17</span></div>
+      </div>
+      <div class="q-sec" id="qSec"></div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <p class="q-desc" id="qDesc"></p>
+      <div class="opts" id="opts" role="group"></div>
+      <div class="q-nav">
+        <button type="button" class="btn btn-line" id="prevBtn">&larr; 이전</button>
+        <div class="r">
+          <span class="multi-hint hide" id="multiHint"></span>
+          <button type="button" class="btn btn-text" id="homeBtn">처음으로</button>
+          <button type="button" class="btn btn-navy" id="nextBtn">다음 <span class="arrow">&rarr;</span></button>
+        </div>
+      </div>
+    </div>
+    <aside class="aside">
+      <div class="panel"><h3>진단 단계</h3><ul class="secs" id="secList"></ul></div>
+      <div class="panel"><h3>현재 응답 요약</h3><div class="kv" id="liveKv"></div></div>
+      <div class="panel panel-dark">
+        <h3>바로 상담이 필요하신가요?</h3>
+        <p>진단 중이라도 전문 컨설턴트와 바로 상담하실 수 있습니다.</p>
+        <a class="tel" href="tel:0264054446"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>02-6405-4446</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section id="report" class="screen rep-screen hide">
+  <div class="rep-hero">
+    <div class="wrap rep-hero-in">
+      <div>
+        <span class="kicker" id="repKicker">Diagnosis Report</span>
+        <h1 id="repTitle"></h1>
+        <div class="meta" id="repMeta"></div>
+      </div>
+      <div class="rep-kpi" id="repKpi"></div>
+    </div>
+  </div>
+  <div class="wrap rep-grid">
+    <aside class="toc">
+      <nav id="toc"></nav>
+      <div class="cta-mini">
+        <b>리포트 결과로<br>맞춤 제안을 받아보세요.</b>
+        <p>교육 · 컨설팅 · 브랜딩 운영대행까지 목적에 맞게 설계해 드립니다.</p>
+        <a class="btn btn-gold js-inquiry" href="https://www.hrpoint.co.kr/default/customer/customer01.php?sub=01" target="_blank" rel="noopener">문의하기 <span class="arrow">&rarr;</span></a>
+        <a class="tel" href="tel:0264054446">T. 02-6405-4446</a>
+      </div>
+      <div class="toc-tools no-print">
+        <button type="button" class="btn btn-line btn-sm" id="printBtn">PDF 저장 · 인쇄</button>
+        <button type="button" class="btn btn-line btn-sm" id="restartBtn">다시 진단</button>
+      </div>
+    </aside>
+    <div class="rep-main" id="repMain"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><b>(주)HR Point</b> &nbsp;|&nbsp; 대표 강원준 &nbsp;|&nbsp; 사업자등록번호 144-81-08505<br>T. <a href="tel:0264054446">02-6405-4446</a> &nbsp;·&nbsp; F. 0504-366-4446 &nbsp;·&nbsp; E. <a href="mailto:help@hrpoint.co.kr">help@hrpoint.co.kr</a></div>
+    <div><a href="https://www.hrpoint.co.kr/" target="_blank" rel="noopener">www.hrpoint.co.kr</a> &nbsp;·&nbsp; &copy; <span id="year">2026</span> HR Point</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-line" href="tel:0264054446">전화 상담</a>
+  <a class="btn btn-navy js-inquiry" href="https://www.hrpoint.co.kr/default/customer/customer01.php?sub=01" target="_blank" rel="noopener">문의하기 &rarr;</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var HP = "https://www.hrpoint.co.kr/default";
+var CONTACT = { tel:"02-6405-4446", email:"help@hrpoint.co.kr", inquiry: HP + "/customer/customer01.php?sub=01" };
+var LINK = {
+  lecture: HP + "/business/business01.php?sub=01",
+  strat: HP + "/business/business01_1.php?sub=01",
+  corp: HP + "/business/business01_2.php?sub=01",
+  career: HP + "/business/business01_3.php?sub=01",
+  staff: HP + "/business/business01_4.php?sub=01",
+  ojt: HP + "/business/business01_5.php?sub=01",
+  etc: HP + "/business/business01_6.php?sub=01",
+  consult: HP + "/business/business02.php?sub=02",
+  mentor: HP + "/business/business03.php?sub=03",
+  brandCorp: HP + "/business/business04.php?sub=04#corp",
+  brandUniv: HP + "/business/business04.php?sub=04#univ"
+};
+
+/* =====================================================================
+   UNIVERSITY
+   ===================================================================== */
+var U_AREAS = {
+  career:   { label:"진로 · 직무 탐색", quote:"어떤 직무가 나에게 맞는지 모르겠어요.", insight:"직무 이해가 부족하면 지원서 · 면접 단계에서 미스매칭이 반복됩니다. 진로 · 직무 탐색을 먼저 정리해야 이후 교육의 효과가 커집니다." },
+  trend:    { label:"채용 트렌드 이해", quote:"공채가 없어졌다는데, 무엇부터 준비해야 하나요?", insight:"수시 · 직무 중심 · ‘경력 같은 신입’ 채용이 일반화되었습니다. 달라진 채용 방식을 이해하는 것이 모든 준비의 출발점입니다." },
+  corp:     { label:"기업 · 직무 분석", quote:"기업 정보를 어디서 찾고, 어떻게 분석해야 할지 모르겠어요.", insight:"기업 · 직무 분석은 지원서와 면접의 재료입니다. 정보 활용 전략이 없으면 누구나 쓰는 지원서에 머물게 됩니다." },
+  exp:      { label:"경험 · 경력관리", quote:"스펙도 경험도 부족한 것 같아 불안해요.", insight:"저학년부터 경력관리와 포트폴리오를 설계하면, 같은 경험도 직무 역량으로 증명할 수 있습니다." },
+  resume:   { label:"지원서 · 자기소개서", quote:"경험은 있는데 자소서에 어떻게 써야 할지 막막해요.", insight:"직무 중심 채용에서는 경험을 직무 역량으로 번역하는 능력이 서류 합격을 좌우합니다." },
+  interview:{ label:"면접 대응", quote:"면접만 가면 머리가 하얘지고, AI면접은 더 막막해요.", insight:"AI · 역량 · PT 면접 등 유형이 다양해져, 유형별 실전 연습과 구체적인 피드백이 필요합니다." },
+  global:   { label:"글로벌 · LinkedIn", quote:"외국계 · 해외 취업은 어떻게 준비하죠? LinkedIn은 뭘 해야 하나요?", insight:"LinkedIn 프로필은 채용담당자와 헤드헌터에게 먼저 발견되는 글로벌 이력서입니다. 글로벌 취업의 출발점이 됩니다." },
+  motiv:    { label:"취업 동기 · 참여", quote:"취업 생각만 하면 막막하고, 프로그램 참여도 부담돼요.", insight:"막연한 불안은 참여 저조로 이어집니다. 시간 · 장소 제약이 적고 작은 성공 경험을 주는 단계형 프로그램이 효과적입니다." }
+};
+var U_AREA_ORDER = ["trend","career","corp","exp","resume","interview","global","motiv"];
+
+/* 홈페이지 특강 주제 (사업분야 > 특강) */
+var TOPICS = {
+  trend:    [["채용 트렌드 분석을 통한 취업전략","취업 전략 특강","strat"],["기업은 무엇을 원하는가?","취업 전략 특강","strat"],["채용 트렌드 이해 및 전략","취업 전략 특강","strat"]],
+  career:   [["직무별 현장 이해","진로 · 직무 특강","career"],["미스매칭은 직무에서 시작된다","진로 · 직무 특강","career"],["4차 산업혁명에 따른 직업세계의 변화","진로 · 직무 특강","career"],["내 전공의 직업 전망","진로 · 직무 특강","career"]],
+  corp:     [["기업분석 전략","기업분석 특강","corp"],["실무자가 되는 직무분석 전략","기업분석 특강","corp"],["전공과 기업 · 직무의 활용전략","기업분석 특강","corp"],["취업 벼락치기 기업분석 대회","기업분석 특강","corp"]],
+  exp:      [["저학년부터 준비하는 취업전략","취업 전략 특강","strat"],["포트폴리오를 활용한 취업전략","취업 전략 특강","strat"],["대학생 경력관리 전략","기타 특강","etc"],["인턴 뽀개기","기업분석 특강","corp"]],
+  resume:   [["직무 중심 자소서 작성법","취업 전략 특강","strat"],["나만의 1%를 보여주는 자소서 작성법","취업 전략 특강","strat"],["면접관을 설득하는 입사지원서","취업 전략 특강","strat"]],
+  interview:[["유형별 면접 대응 전략","취업 전략 특강","strat"],["일관성 있는 면접전략","취업 전략 특강","strat"],["이해하면 오해가 없다 (면접전략)","취업 전략 특강","strat"]],
+  global:   [["LinkedIn을 활용한 글로벌 취업전략","취업 전략 특강","strat"],["실리콘밸리를 읽어라","기타 특강","etc"],["외국계 기업의 구조 이해","기타 특강","etc"],["한국기업 취업전략 (유학생)","기타 특강","etc"]],
+  motiv:    [["직업세계의 이해","진로 · 직무 특강","career"],["여행으로 이해하는 경력관리","기타 특강","etc"],["신입생 기숙사 진로특강","기타 특강","etc"]],
+  staff:    [["취업지도를 위한 효과적인 교수법","채용 · 취업전문가 양성","staff"],["최신 채용 트렌드와 교육 프로그램","채용 · 취업전문가 양성","staff"],["교수 · 교직원 워크숍","채용 · 취업전문가 양성","staff"]]
+};
+
+var U_PROG = {
+  OC:{ name:"온라인 취업캠프", sub:"4~8주 · 실시간 온라인 다회차 과정", cat:"교육", long:true, link:LINK.lecture,
+       desc:"시간 · 장소 제약 없이 재학생과 졸업생이 함께 참여하는 실시간 온라인 캠프입니다. 채용 트렌드부터 직무 · 기업 분석, 지원서, 면접, LinkedIn 프로필까지 회차별로 완성하고 과제 피드백과 사전 · 사후 진단으로 성과를 확인합니다.",
+       feats:["실시간 온라인 강의 + 회차별 실습 과제","조별 코칭과 1:1 피드백","사전 · 사후 진단 리포트 제공","재학생 · 졸업생 · 분산 캠퍼스 동시 운영"] },
+  CP:{ name:"집중형 취업캠프", sub:"1~3일 · 합숙 / 비합숙 집중 과정", cat:"교육", long:true, link:LINK.lecture,
+       desc:"짧은 기간에 직무 탐색, 지원서 작성, 모의면접, LinkedIn 프로필 구축까지 한 번에 완성하는 몰입형 캠프입니다.",
+       feats:["합숙 · 비합숙형 선택 운영","조별 코칭과 1:1 피드백","실전 모의면접","사전 · 사후 진단 리포트"] },
+  MJ:{ name:"학과별 특화교육", sub:"학기 단위 · 전공 연계 다회차 과정", cat:"교육", long:true, link:LINK.lecture,
+       desc:"전공과 연계된 산업 · 기업 · 직무 분석으로 학과 특성에 맞는 현실적인 취업 전략을 제시합니다.",
+       feats:["전공 연계 직무 · 기업 분석","학과 맞춤 지원서 · 면접 전략","현직자 · 글로벌 멘토 연계","학과별 성과 리포트"] },
+  LS:{ name:"주제별 취업 특강", sub:"1~3회 · 대상 · 학년별 맞춤 특강", cat:"교육", long:false, link:LINK.lecture,
+       desc:"학생들의 핵심 고민에 맞춘 주제로 단기 특강을 운영해 관심과 참여를 끌어올립니다. 장기 프로그램의 도입 단계로 활용하면 효과적입니다.",
+       feats:["재학생 · 졸업생 · 교직원 대상","신입생부터 고학년까지 단계별","1만 회 이상 특강 노하우"] },
+  CS:{ name:"1:1 취업 컨설팅", sub:"입사지원서 · 면접 · 진로 · LinkedIn 프로필", cat:"컨설팅", long:false, link:LINK.consult,
+       desc:"교육 이후 개별 학생의 지원서와 면접을 1:1로 점검해 실제 합격으로 연결합니다.",
+       feats:["직무 중심 자기소개서 첨삭","1:1 실전 모의면접 · 피드백","LinkedIn 프로필 컨설팅"] },
+  ST:{ name:"교수 · 교직원 취업지도 워크숍", sub:"채용 · 취업전문가 양성 과정", cat:"교육", long:false, link:LINK.staff,
+       desc:"교수 · 교직원이 최신 채용 트렌드와 효과적인 취업지도 방법을 익혀 학내 지원 역량을 높입니다.",
+       feats:["취업지도를 위한 효과적인 교수법","최신 채용 트렌드와 교육 프로그램","교수 · 교직원 워크숍"] },
+  UB:{ name:"대학 LinkedIn 브랜딩 · 운영대행", sub:"QS 평가 · 글로벌 평판 대응", cat:"브랜딩 운영대행", long:false, link:LINK.brandUniv,
+       desc:"LinkedIn 대학 페이지 구축 · 운영과 총장 · 교수 프로필 브랜딩으로 학계 · 고용주 평판을 높이고, 학생 · 동문의 글로벌 취업 네트워크를 넓힙니다.",
+       feats:["대학 · 학과 페이지 구축 · 운영대행","총장 · 교수 프로필 브랜딩","학생 · 동문 네트워크 활성화"] }
+};
+
+var U_SECTIONS = ["대학 현황","학생 고민","준비 수준","운영 환경","목표 · 규모"];
+var U_Q = [
+  { id:"univType", sec:0, short:"대학 유형", title:"귀 대학의 유형은 어디에 가장 가깝나요?", opts:[
+    { label:"수도권 4년제", hint:"대규모 재학생 · 다양한 전공", val:"수도권 4년제", w:{LS:1,MJ:1} },
+    { label:"지방 4년제", hint:"지역 기반 · 수도권 기업 정보 접근성 과제", val:"지방 4년제", w:{OC:2,CP:1}, s:{corp:1,motiv:1} },
+    { label:"전문대학", hint:"직무 · 실무 중심 교육", val:"전문대학", w:{MJ:2,CP:1,CS:1}, s:{resume:1} },
+    { label:"글로벌 · 특성화 대학", hint:"국제화 · 특정 분야 특화", val:"글로벌·특성화", w:{UB:2,LS:1}, s:{global:2} }
+  ]},
+  { id:"target", sec:0, short:"교육 대상", title:"이번에 교육이 가장 필요한 대상은 누구인가요?", opts:[
+    { label:"저학년 (1~2학년)", hint:"진로 탐색 · 경력관리 시작 단계", val:"저학년", w:{LS:2,MJ:1,OC:1}, s:{career:2,exp:2,trend:1} },
+    { label:"고학년 (3~4학년)", hint:"지원서 · 면접 실전 준비 단계", val:"고학년", w:{OC:2,CP:2,CS:1}, s:{resume:2,interview:2,corp:1} },
+    { label:"졸업예정자 · 졸업생", hint:"미취업 졸업생 관리 포함", val:"졸업예정·졸업생", w:{OC:3,CS:2}, s:{interview:2,resume:1,motiv:2} },
+    { label:"전 학년", hint:"학년별 단계형 운영 필요", val:"전 학년", w:{OC:2,MJ:2,LS:1}, s:{career:1,trend:1} }
+  ]},
+  { id:"field", sec:0, short:"전공 계열", title:"주요 대상 학생들의 전공 계열은?", opts:[
+    { label:"인문 · 사회 계열", hint:"직무 선택 폭이 넓어 방향 설정이 어려움", val:"인문·사회", w:{MJ:2,LS:1}, s:{career:2,corp:1} },
+    { label:"이공 · IT 계열", hint:"전공-직무 연계 · 포트폴리오 중요", val:"이공·IT", w:{MJ:2}, s:{exp:1,global:1} },
+    { label:"상경 계열", hint:"기업 · 금융 등 경쟁 직무 다수", val:"상경", w:{MJ:1,CS:1}, s:{corp:1,resume:1} },
+    { label:"예체능 · 보건 등 특화 계열", hint:"전공 특화 진로 경로", val:"특화 계열", w:{MJ:3}, s:{career:1} },
+    { label:"여러 계열 혼합", hint:"공통 + 계열별 과정 필요", val:"혼합", w:{MJ:2,OC:1} }
+  ]},
+  { id:"concerns", sec:1, short:"학생 고민", multi:true, max:4, title:"학생들이 가장 많이 호소하는 고민을 골라주세요.", desc:"최대 4개까지 선택할 수 있습니다.", opts:[
+    { label:"어떤 직무 · 진로가 맞는지 모르겠어요", val:"진로·직무", w:{LS:1,OC:1}, s:{career:3} },
+    { label:"요즘 채용 방식(수시 · 직무 중심)을 잘 몰라요", val:"채용 트렌드", w:{LS:1}, s:{trend:3} },
+    { label:"기업 · 직무 정보를 찾고 분석하기 어려워요", val:"기업·직무 분석", w:{LS:1,MJ:1}, s:{corp:3} },
+    { label:"스펙 · 경험 · 포트폴리오가 부족해요", val:"경험 부족", w:{OC:1,MJ:1}, s:{exp:3} },
+    { label:"자소서 · 지원서 작성이 막막해요", val:"자소서", w:{OC:1,CS:1}, s:{resume:3} },
+    { label:"면접(AI면접 포함)이 두려워요", val:"면접", w:{OC:1,CP:1,CS:1}, s:{interview:3} },
+    { label:"외국계 · 해외 취업, LinkedIn 활용이 궁금해요", val:"글로벌·LinkedIn", w:{LS:1,UB:1}, s:{global:3} },
+    { label:"취업 의욕이 낮고 막연히 불안해요", val:"동기·불안", w:{OC:1,CP:1}, s:{motiv:3} },
+    { label:"전공을 살려 취업할 수 있을지 모르겠어요", val:"전공 연계", w:{MJ:2}, s:{career:1,corp:2} }
+  ]},
+  { id:"careerReady", sec:2, short:"직무 결정", title:"희망 직무를 구체적으로 정한 학생은 어느 정도인가요?", opts:[
+    { label:"대부분 정했다", hint:"실전 준비 단계", val:"대부분", w:{CS:1} },
+    { label:"절반 정도", hint:"학생 간 편차가 큼", val:"절반", w:{LS:1}, s:{career:1} },
+    { label:"소수만 정했다", hint:"방향 설정이 우선 과제", val:"소수", w:{LS:1,OC:1}, s:{career:2,trend:1} },
+    { label:"거의 없다", hint:"진로 · 직무 탐색부터 필요", val:"거의 없음", w:{LS:2,OC:1,MJ:1}, s:{career:3,trend:1} }
+  ]},
+  { id:"docReady", sec:2, short:"지원서 완성도", title:"학생들의 지원서 · 자기소개서 완성도는 어떤가요?", opts:[
+    { label:"직무 역량이 잘 드러난다", hint:"보완 수준", val:"상", w:{} },
+    { label:"보통이다", hint:"경험 나열에 그치는 경우가 많음", val:"중", w:{OC:1}, s:{resume:1} },
+    { label:"직무와 연결하지 못한다", hint:"작성법 교육 · 첨삭이 필요", val:"하", w:{OC:2,CS:2}, s:{resume:3} }
+  ]},
+  { id:"interviewReady", sec:2, short:"면접 준비", title:"학생들의 면접(AI · 역량 · PT 면접) 대비 수준은?", opts:[
+    { label:"실전 경험이 충분하다", hint:"모의면접 경험 다수", val:"충분", w:{} },
+    { label:"일부 학생만 준비되어 있다", hint:"편차가 큼", val:"일부", w:{CP:1}, s:{interview:1} },
+    { label:"거의 준비되지 않았다", hint:"유형별 실전 연습 필요", val:"부족", w:{OC:1,CP:2,CS:1}, s:{interview:3} }
+  ]},
+  { id:"corpInfo", sec:2, short:"기업 분석", title:"학생들의 기업 · 직무 분석 역량은 어떤가요?", opts:[
+    { label:"스스로 분석해 활용한다", hint:"정보 활용 능력 양호", val:"높음", w:{} },
+    { label:"기본 정보만 찾아본다", hint:"홈페이지 · 채용공고 수준", val:"보통", w:{LS:1}, s:{corp:1} },
+    { label:"어디서 무엇을 봐야 할지 모른다", hint:"분석 방법부터 필요", val:"낮음", w:{LS:2,MJ:1}, s:{corp:3} }
+  ]},
+  { id:"linkedin", sec:2, short:"LinkedIn 활용", title:"학생들의 LinkedIn · 온라인 프로필 활용은 어느 정도인가요?", opts:[
+    { label:"활발히 활용한다", hint:"프로필 · 네트워크 보유", val:"활발", w:{} },
+    { label:"일부 학생만 가입했다", hint:"활용 방법은 모름", val:"일부", w:{LS:1}, s:{global:1} },
+    { label:"거의 활용하지 않는다", hint:"존재 · 필요성 인식 부족", val:"거의 없음", w:{LS:1,UB:1}, s:{global:2} }
+  ]},
+  { id:"globalNeed", sec:2, short:"글로벌 수요", title:"외국계 · 해외 취업 또는 유학생 취업 수요는 어떤가요?", opts:[
+    { label:"낮다", hint:"국내 취업 중심", val:"낮음", w:{} },
+    { label:"보통이다", hint:"일부 학과 · 학생 중심", val:"보통", w:{LS:1}, s:{global:1} },
+    { label:"높다", hint:"외국계 · 해외 · 유학생 취업 지원 필요", val:"높음", w:{LS:2,UB:1,OC:1}, s:{global:3} }
+  ]},
+  { id:"history", sec:3, short:"운영 형태", title:"현재 취업 교육은 주로 어떻게 운영되고 있나요?", opts:[
+    { label:"단발성 특강 위주", hint:"연속성 · 성과 측정이 어려움", val:"단발 특강", w:{OC:3,CP:2,MJ:1}, s:{motiv:1} },
+    { label:"특강 + 일부 캠프", hint:"부분적으로 체계화", val:"특강+캠프", w:{OC:2,MJ:2} },
+    { label:"다회차 프로그램을 체계적으로 운영", hint:"고도화 단계", val:"체계적", w:{MJ:2,CS:2,ST:1} },
+    { label:"거의 운영하지 않는다", hint:"도입 단계", val:"미운영", w:{LS:2,OC:2,CP:1} }
+  ]},
+  { id:"participation", sec:3, short:"참여율", title:"취업 프로그램의 학생 참여율은 어떤가요?", opts:[
+    { label:"높다", hint:"모집에 어려움이 없음", val:"높음", w:{CP:2} },
+    { label:"보통이다", hint:"홍보 시 일정 수준 모집", val:"보통", w:{OC:1,CP:1} },
+    { label:"낮다", hint:"시간 · 장소 제약으로 참여가 저조", val:"낮음", w:{OC:4}, s:{motiv:2} },
+    { label:"매우 낮다", hint:"관심 자체가 낮음", val:"매우 낮음", w:{OC:4,LS:1}, s:{motiv:3} }
+  ]},
+  { id:"format", sec:3, short:"선호 방식", title:"선호하는 교육 운영 방식은?", opts:[
+    { label:"오프라인 집합 교육", hint:"강의실 · 합숙 운영", val:"오프라인", w:{CP:3,LS:1} },
+    { label:"실시간 온라인", hint:"Zoom 등 원격 운영", val:"온라인", w:{OC:4} },
+    { label:"온 · 오프라인 혼합", hint:"블렌디드 운영", val:"혼합", w:{OC:3,CP:1,MJ:1} },
+    { label:"상관없다", hint:"효과 중심으로 결정", val:"무관", w:{OC:2,CP:1} }
+  ]},
+  { id:"staffNeed", sec:3, short:"교직원 역량", title:"교수 · 교직원의 취업지도 역량 강화가 필요한가요?", opts:[
+    { label:"필요하지 않다", hint:"현재 역량 충분", val:"낮음", w:{} },
+    { label:"일부 필요하다", hint:"최신 트렌드 공유 수준", val:"일부", w:{ST:2} },
+    { label:"매우 필요하다", hint:"체계적인 지도 방법이 필요", val:"높음", w:{ST:4} }
+  ]},
+  { id:"univBrand", sec:3, short:"대학 브랜딩", title:"대학의 LinkedIn 페이지 · 글로벌 브랜딩(QS 대응) 상태는?", opts:[
+    { label:"페이지가 없거나 거의 관리하지 않는다", hint:"구축부터 필요", val:"미흡", w:{UB:4}, s:{global:1} },
+    { label:"있지만 운영이 불규칙하다", hint:"콘텐츠 · 운영 체계 필요", val:"불규칙", w:{UB:3} },
+    { label:"정기적으로 잘 운영한다", hint:"고도화 단계", val:"운영 중", w:{UB:1} }
+  ]},
+  { id:"goal", sec:4, short:"핵심 목표", title:"이번 교육으로 가장 달성하고 싶은 목표는?", opts:[
+    { label:"취업률 향상", hint:"정량 성과 중심", val:"취업률", w:{OC:2,CP:1,CS:2} },
+    { label:"학생 진로 성숙도 · 만족도", hint:"진로 설계 · 동기 부여", val:"진로 성숙도", w:{LS:2,MJ:1,OC:1}, s:{career:1} },
+    { label:"QS 평가 · 대학 평판", hint:"글로벌 가시성 확보", val:"QS·평판", w:{UB:4,ST:1}, s:{global:1} },
+    { label:"졸업생 · 미취업자 관리", hint:"사후 관리 · 재도전 지원", val:"졸업생 관리", w:{OC:3,CS:2}, s:{motiv:1} }
+  ]},
+  { id:"period", sec:4, short:"운영 기간", title:"계획 중인 교육 운영 기간 · 규모는?", opts:[
+    { label:"1회 특강", hint:"단기 도입", val:"1회 특강", w:{LS:3}, n:4 },
+    { label:"2~3회 단기 과정", hint:"방학 · 집중 기간 활용", val:"단기 과정", w:{LS:2,CP:2}, n:4 },
+    { label:"학기 단위 (4~8주)", hint:"다회차 · 과제형", val:"학기 단위", w:{OC:4,MJ:2}, n:6 },
+    { label:"연간 로드맵", hint:"학년별 단계형 운영", val:"연간", w:{OC:3,MJ:3,CS:1,ST:1}, n:8 }
+  ]}
+];
+
+/* =====================================================================
+   COMPANY
+   ===================================================================== */
+var SOL = {
+  R:{ name:"LinkedIn Recruiter", short:"소싱 · 서칭", desc:"직접 후보자를 발굴하고 컨택하는 아웃바운드 중심의 핵심 솔루션입니다." },
+  J:{ name:"LinkedIn Job Slot", short:"채용 공고", desc:"다수 공고 운영, 상시 채용, 인바운드 지원자 확대에 적합한 솔루션입니다." },
+  A:{ name:"AI Hiring Assistant", short:"AI 평가 · 추천", desc:"지원자 검토, 우선순위 정리, 추천 자동화로 검토 시간을 줄이는 솔루션입니다." },
+  L:{ name:"Life Page", short:"채용 브랜딩", desc:"기업 스토리와 EVP를 전달해 지원 전환율과 브랜드 매력을 높이는 솔루션입니다." },
+  T:{ name:"LTI (Talent Insights)", short:"인사이트 · 분석", desc:"경쟁사 · 시장 · 인재풀 · 스킬 흐름 분석으로 전략적 채용 의사결정을 지원합니다." },
+  M:{ name:"서치펌 활용 매핑서비스", short:"시장 맵핑", desc:"희소 포지션 · 특정 산업 · 시니어 인재군의 시장 맵을 정리하고 타깃 인재군을 구조화합니다." },
+  P:{ name:"LinkedIn 기업Page 운영대행", short:"Page 운영대행", desc:"기업 Page 콘텐츠 기획 · 운영을 지원해 브랜딩과 채용 유입 기반을 강화합니다." }
+};
+var SVC = {
+  E:{ cat:"교육", name:"LinkedIn 채용 활용 교육", desc:"채용담당자 · 임직원 대상 실습형 교육으로 LinkedIn을 조직의 내부 역량으로 만듭니다.",
+      items:["채용담당자 LinkedIn 활용 전략","소싱 · 후보자 탐색 워크숍 (검색 · InMail)","임직원 브랜드 앰배서더 교육","솔루션 도입 후 활용도 향상 교육"],
+      outcome:"외부 의존 없이 직접 소싱 · 공고 운영이 가능한 채용팀", link:LINK.brandCorp },
+  C:{ cat:"컨설팅", name:"채용 브랜딩 · 솔루션 컨설팅", desc:"채용 트렌드와 인재 페르소나를 바탕으로 메시지와 LinkedIn 솔루션 조합을 설계합니다.",
+      items:["채용 브랜딩 진단 · 인재 페르소나 설계","EVP · 채용 메시지 설계","LinkedIn 솔루션 도입 · 조합 설계","대표 · 임원 · 채용담당자 프로필 브랜딩"],
+      outcome:"우리 회사에 맞는 채용 메시지와 솔루션 투자 우선순위", link:LINK.consult },
+  O:{ cat:"브랜딩 운영대행", name:"LinkedIn 기업페이지 운영대행", desc:"기업 소개, 채용 브랜딩, 콘텐츠 캘린더를 일관된 메시지로 대신 운영합니다.",
+      items:["기업페이지 구축 · 최적화","월간 콘텐츠 기획 · 게시","채용 · 브랜드 캠페인 문안","성과 리포트 및 개선 제안"],
+      outcome:"인재가 먼저 찾아오는 고용 브랜드와 안정적인 지원자 유입", link:LINK.brandCorp }
+};
+var C_AREAS = {
+  src:{ label:"소싱 · 인재 확보", pain:"핵심 인재를 직접 찾아 접촉하는 소싱 난이도가 높습니다.", sub:"희소 포지션일수록 공고만으로는 후보자 확보가 어렵습니다." },
+  inb:{ label:"공고 · 지원자 유입", pain:"공고 노출과 지원자 유입이 채용 목표 대비 부족합니다.", sub:"노출 채널과 공고 운영 방식의 점검이 필요합니다." },
+  scr:{ label:"선별 · 평가 속도", pain:"지원자 검토 · 선별에 시간이 과도하게 소요됩니다.", sub:"검토 지연은 우수 후보자 이탈로 이어질 수 있습니다." },
+  brd:{ label:"고용 브랜드", pain:"고용 브랜드와 LinkedIn 기업페이지가 채용 경쟁력을 뒷받침하지 못하고 있습니다.", sub:"후보자는 지원 전 기업페이지와 임직원 프로필을 먼저 확인합니다." },
+  ins:{ label:"시장 인사이트", pain:"경쟁사 · 시장 인재 데이터 기반의 전략 수립이 필요합니다.", sub:"타깃 인재가 어디에 있는지부터 구조화해야 합니다." },
+  cap:{ label:"내부 LinkedIn 역량", pain:"내부 LinkedIn 활용 역량과 운영 리소스가 부족해 솔루션 효과가 제한됩니다.", sub:"도구보다 활용 역량과 운영 체계가 성과를 좌우합니다." }
+};
+var C_SECTIONS = ["기업 현황","소싱 · 인재 확보","공고 · 지원자 관리","채용 브랜딩","내부 역량 · 운영"];
+var C_Q = [
+  { id:"companySize", sec:0, short:"기업 규모", title:"귀사의 규모(재직자 수)는 어느 정도인가요?", opts:[
+    { label:"1~50명", hint:"초기 조직 · 스타트업", val:"1~50명", w:{J:1,R:1,L:1,P:1,O:1,E:1} },
+    { label:"51~200명", hint:"성장기 조직", val:"51~200명", w:{J:2,R:2,L:2,P:1,A:1,O:1,E:1} },
+    { label:"201~1,000명", hint:"중견 기업", val:"201~1,000명", w:{J:2,R:3,L:2,A:2,T:1,P:1,E:2,C:1} },
+    { label:"1,000명 이상", hint:"대기업 · 그룹사", val:"1,000명+", w:{J:2,R:3,L:3,A:2,T:2,P:1,E:2,C:2} }
+  ]},
+  { id:"hireVolume", sec:0, short:"연 채용 규모", title:"연간 채용 규모(전체 채용 TO)는?", opts:[
+    { label:"1~10명", hint:"핵심 인재 위주 채용", val:"1~10명", w:{R:2,M:1,C:1} },
+    { label:"11~30명", hint:"정기 · 상시 혼합", val:"11~30명", w:{R:2,J:2,A:1,E:1} },
+    { label:"31~100명", hint:"다수 직무 동시 채용", val:"31~100명", w:{R:2,J:3,A:2,L:1,T:1,E:1,O:1} },
+    { label:"100명 이상", hint:"대규모 · 상시 채용", val:"100명+", w:{R:2,J:3,A:3,L:2,T:2,P:1,E:2,O:1} }
+  ]},
+  { id:"goal", sec:0, short:"채용 목적", title:"이번 채용에서 가장 중요한 목적은 무엇인가요?", opts:[
+    { label:"빠른 충원", hint:"타임투필 단축이 최우선", val:"빠른 충원", w:{A:3,J:2,R:1,E:1}, s:{scr:1} },
+    { label:"우수 인재 확보", hint:"지원자 수보다 적합도 · 품질", val:"우수 인재", w:{R:3,A:2,M:2,T:1,E:1}, s:{src:1} },
+    { label:"지원자 풀 확대", hint:"지원량 · 유입 확대", val:"풀 확대", w:{J:3,L:2,P:2,O:2}, s:{inb:1} },
+    { label:"고용 브랜드 강화", hint:"인재가 먼저 찾아오는 기업", val:"브랜드 강화", w:{L:3,P:3,O:3,C:2}, s:{brd:1} },
+    { label:"시장 · 전략 정교화", hint:"경쟁사 · 시장 데이터 기반 의사결정", val:"전략 정교화", w:{T:3,M:2,R:1,C:2}, s:{ins:1} }
+  ]},
+  { id:"sourcing", sec:1, short:"소싱 난이도", title:"원하는 후보자를 직접 찾는 것(소싱)은 얼마나 어려운가요?", opts:[
+    { label:"크게 어렵지 않다", hint:"후보자 풀 확보 가능", val:"낮음", w:{J:1} },
+    { label:"가끔 어렵다", hint:"일부 직무만 어려움", val:"중간", w:{R:2,E:1}, s:{src:1} },
+    { label:"대부분 어렵다", hint:"핵심 포지션 발굴이 상시 이슈", val:"높음", w:{R:3,M:2,E:2}, s:{src:2} },
+    { label:"매우 어렵다", hint:"희소 직무 · 시니어 · 특정 산업", val:"매우 높음", w:{R:4,M:4,T:1,E:1,C:1}, s:{src:3} }
+  ]},
+  { id:"scarcity", sec:1, short:"포지션 희소성", title:"채용하려는 포지션은 시장에서 얼마나 희소한가요?", opts:[
+    { label:"일반적이다", hint:"대체 가능한 후보군 존재", val:"낮음", w:{J:1} },
+    { label:"다소 희소하다", hint:"경력 · 산업 조건이 까다로움", val:"중간", w:{R:2,M:2,T:1}, s:{src:1,ins:1} },
+    { label:"매우 희소하다", hint:"특정 기업군 · 경쟁사 중심으로만 존재", val:"높음", w:{R:3,M:4,T:2,C:1}, s:{src:3,ins:1} }
+  ]},
+  { id:"mapping", sec:1, short:"인재 맵핑", title:"타깃 기업 · 후보군을 구조화한 ‘인재 맵핑’이 필요한가요?", opts:[
+    { label:"필요 없다", hint:"대략적인 타깃만 있으면 됨", val:"낮음", w:{} },
+    { label:"검토 중이다", hint:"일부 포지션에서 필요", val:"중간", w:{M:2,T:1}, s:{ins:1} },
+    { label:"반드시 필요하다", hint:"시장 전체를 구조화해 접근", val:"높음", w:{M:5,T:2,R:1}, s:{ins:3,src:1} }
+  ]},
+  { id:"insight", sec:1, short:"시장 분석", title:"경쟁사 · 시장 인력 데이터 분석이 필요한가요?", opts:[
+    { label:"거의 필요 없다", hint:"내부 기준으로 운영 가능", val:"낮음", w:{} },
+    { label:"가끔 필요하다", hint:"전략 수립 시 참고", val:"중간", w:{T:2,M:1,C:1}, s:{ins:1} },
+    { label:"매우 필요하다", hint:"시장 맵 · 경쟁사 · 인재군 파악이 중요", val:"높음", w:{T:4,M:3,C:2}, s:{ins:3} }
+  ]},
+  { id:"posting", sec:2, short:"공고 운영", title:"다수의 공고를 동시에 운영하거나 상시 모집이 많은가요?", opts:[
+    { label:"아니다", hint:"공고 수가 적음", val:"낮음", w:{} },
+    { label:"보통이다", hint:"분기 · 반기 단위 운영", val:"중간", w:{J:2,L:1}, s:{inb:1} },
+    { label:"그렇다", hint:"상시 · 다수 공고 운영", val:"높음", w:{J:3,A:1,L:1}, s:{inb:2,scr:1} }
+  ]},
+  { id:"applicants", sec:2, short:"지원자 유입", title:"현재 지원자 수(인바운드)는 충분한가요?", opts:[
+    { label:"부족하다", hint:"지원 유입이 약함", val:"부족", w:{J:3,L:2,P:2,O:2}, s:{inb:3,brd:1} },
+    { label:"보통이다", hint:"직무별 편차가 있음", val:"보통", w:{J:2,L:1,O:1}, s:{inb:1} },
+    { label:"많다", hint:"유입은 충분하나 선별이 부담", val:"많음", w:{A:3,E:1}, s:{scr:2} }
+  ]},
+  { id:"screening", sec:2, short:"선별 부담", title:"서류 검토 · 후보자 평가에 시간이 과도하게 소요되나요?", opts:[
+    { label:"아니다", hint:"운영이 원활함", val:"낮음", w:{} },
+    { label:"가끔 그렇다", hint:"특정 채용에서 병목", val:"중간", w:{A:2}, s:{scr:1} },
+    { label:"상시 그렇다", hint:"검토량이 가장 큰 병목", val:"높음", w:{A:4,J:1,E:1}, s:{scr:3} }
+  ]},
+  { id:"brand", sec:3, short:"브랜드 영향", title:"기업 인지도 · 고용 브랜드가 채용 성과에 영향을 주고 있나요?", opts:[
+    { label:"영향이 적다", hint:"브랜드는 큰 이슈가 아님", val:"낮음", w:{} },
+    { label:"어느 정도 있다", hint:"직무에 따라 편차", val:"중간", w:{L:2,P:2,C:1,O:1}, s:{brd:1} },
+    { label:"영향이 크다", hint:"지원자 설득 · 인지도 제고 필요", val:"높음", w:{L:4,P:4,J:1,C:2,O:2}, s:{brd:3} }
+  ]},
+  { id:"page", sec:3, short:"기업Page 운영", title:"현재 LinkedIn 기업 Page 운영 상태는 어떤가요?", opts:[
+    { label:"없거나 거의 운영하지 않는다", hint:"관리 미흡", val:"미흡", w:{P:4,L:2,O:4}, s:{brd:3,cap:1} },
+    { label:"가끔만 운영한다", hint:"정기성 · 콘텐츠 품질 불안정", val:"불규칙", w:{P:3,L:2,O:3}, s:{brd:2} },
+    { label:"정기적으로 잘 운영한다", hint:"내부 운영 체계 보유", val:"운영 중", w:{L:1,E:1} }
+  ]},
+  { id:"content", sec:3, short:"콘텐츠 리소스", title:"채용 브랜딩 콘텐츠를 꾸준히 만들 내부 리소스가 있나요?", opts:[
+    { label:"충분하다", hint:"내부 제작 역량 보유", val:"충분", w:{L:1,E:1} },
+    { label:"조금 부족하다", hint:"기획 · 제작이 들쭉날쭉", val:"부족", w:{P:2,L:1,O:2,E:1}, s:{brd:1,cap:1} },
+    { label:"매우 부족하다", hint:"운영대행이 더 적합할 수 있음", val:"매우 부족", w:{P:4,L:1,O:4}, s:{brd:2,cap:2} }
+  ]},
+  { id:"evp", sec:3, short:"EVP 정리", title:"기업 브랜딩 · EVP(인재에게 주는 가치) 메시지 정리가 필요한가요?", opts:[
+    { label:"이미 정리되어 있다", hint:"메시지 체계 보유", val:"낮음", w:{} },
+    { label:"일부 필요하다", hint:"직무 · 타깃별 메시지 정리 필요", val:"중간", w:{L:2,P:2,C:2}, s:{brd:1} },
+    { label:"매우 필요하다", hint:"무엇을 강조할지부터 정리 필요", val:"높음", w:{L:3,P:4,C:4}, s:{brd:3} }
+  ]},
+  { id:"profile", sec:3, short:"임원·담당자 프로필", title:"대표 · 임원 · 채용담당자의 LinkedIn 프로필은 어떤 상태인가요?", opts:[
+    { label:"거의 없거나 비어 있다", hint:"후보자가 확인할 정보가 없음", val:"미흡", w:{C:2,O:2,E:1}, s:{brd:2,cap:1} },
+    { label:"있지만 정비되지 않았다", hint:"전문성 · 메시지가 드러나지 않음", val:"정비 필요", w:{C:2,E:2,O:1}, s:{brd:1,cap:1} },
+    { label:"잘 정비되어 활동도 한다", hint:"개인 브랜딩 활발", val:"양호", w:{L:1} }
+  ]},
+  { id:"skill", sec:4, short:"담당자 활용 역량", title:"채용담당자의 LinkedIn 활용 역량(검색 · InMail · 공고 운영)은?", opts:[
+    { label:"거의 활용하지 못한다", hint:"기본 사용법부터 필요", val:"낮음", w:{E:4,C:1}, s:{cap:3} },
+    { label:"기본 기능 정도만 사용한다", hint:"고급 검색 · 소싱 전략 부족", val:"기본", w:{E:3}, s:{cap:2} },
+    { label:"능숙하게 활용한다", hint:"고급 기능까지 활용", val:"능숙", w:{R:1,T:1} }
+  ]},
+  { id:"usage", sec:4, short:"솔루션 사용", title:"LinkedIn 유료 솔루션(Recruiter · Job Slot 등) 사용 현황은?", opts:[
+    { label:"사용하지 않는다", hint:"무료 기능만 사용", val:"미사용", w:{C:3,E:1,J:1,R:1}, s:{cap:1} },
+    { label:"도입을 검토 중이다", hint:"어떤 조합이 맞는지 고민", val:"도입 검토", w:{C:3,E:2,R:1,J:1} },
+    { label:"사용 중이나 활용도가 낮다", hint:"투자 대비 효과가 아쉬움", val:"활용도 낮음", w:{E:4,C:2,A:1}, s:{cap:3} },
+    { label:"잘 활용하고 있다", hint:"고도화 단계", val:"활용 중", w:{T:1,A:1,L:1} }
+  ]},
+  { id:"resource", sec:4, short:"리서치 리소스", title:"내부에서 리서치 · 소싱 · 브랜딩을 전담할 여력이 있나요?", opts:[
+    { label:"충분하다", hint:"내부 인력으로 대응 가능", val:"충분", w:{R:1,E:1} },
+    { label:"보통이다", hint:"일부 외부 지원이 있으면 좋음", val:"보통", w:{R:1,M:1,P:1,O:1}, s:{cap:1} },
+    { label:"부족하다", hint:"외부 지원 · 대행이 필요", val:"부족", w:{M:3,P:3,A:1,O:3}, s:{cap:3} }
+  ]},
+  { id:"urgency", sec:4, short:"긴급도", title:"현재 채용의 긴급도는 어느 정도인가요?", opts:[
+    { label:"여유 있다", hint:"전략 · 브랜딩까지 병행 가능", val:"낮음", w:{T:1,L:1,P:1,C:2} },
+    { label:"보통이다", hint:"소싱 · 공고 운영 균형", val:"중간", w:{R:2,J:2,A:1,E:1}, s:{scr:1} },
+    { label:"매우 급하다", hint:"빠른 충원과 검토 속도가 중요", val:"높음", w:{A:3,J:2,R:1,O:1,E:1}, s:{scr:2} }
+  ]}
+];
+
+var MODES = {
+  univ:{ label:"대학 진단", desc:"학생 취업 · 커리어 교육 진단", Q:U_Q, sections:U_SECTIONS,
+         live:[["univType","대학 유형"],["target","교육 대상"],["field","전공 계열"],["concerns","핵심 고민"]] },
+  corp:{ label:"기업 진단", desc:"채용 · 브랜딩 진단", Q:C_Q, sections:C_SECTIONS,
+         live:[["companySize","기업 규모"],["hireVolume","연 채용 규모"],["goal","채용 목적"],["_bottleneck","핵심 병목"]] }
+};
+
+/* =====================================================================
+   STATE & HELPERS
+   ===================================================================== */
+var state = { mode:null, idx:0, answers:{} };
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function M(){ return MODES[state.mode]; }
+function chosen(q){ var a = state.answers[q.id]; if(a===undefined) return []; return (q.multi ? a : [a]).map(function(i){ return q.opts[i]; }); }
+function isAnswered(q){ var a = state.answers[q.id]; return q.multi ? (a && a.length>0) : a!==undefined; }
+function valOf(id){ var q = M().Q.filter(function(x){return x.id===id;})[0]; if(!q) return "-"; var c = chosen(q); return c.length ? c.map(function(o){return o.val;}).join(", ") : "-"; }
+
+function tally(prop, keys){
+  var got = {}, max = {};
+  keys.forEach(function(k){ got[k]=0; max[k]=0; });
+  M().Q.forEach(function(q){
+    chosen(q).forEach(function(o){ var w=o[prop]||{}; keys.forEach(function(k){ got[k]+= (w[k]||0); }); });
+    keys.forEach(function(k){
+      var vals = q.opts.map(function(o){ return (o[prop]||{})[k]||0; }).sort(function(a,b){return b-a;});
+      max[k] += q.multi ? vals.slice(0,q.max||vals.length).reduce(function(a,b){return a+b;},0) : vals[0];
     });
+  });
+  var pct = {};
+  keys.forEach(function(k){ pct[k] = max[k] ? Math.round(got[k]/max[k]*100) : 0; });
+  return { raw:got, max:max, pct:pct };
+}
+function level(p){ return p>=67?3:p>=45?2:p>=25?1:0; }
+var LV_TXT = ["양호","보통","주의","시급"];
+function contributors(key, min){
+  var out=[];
+  M().Q.forEach(function(q){ chosen(q).forEach(function(o){ if(((o.w||{})[key]||0)>=min) out.push(q.short+": "+o.val); }); });
+  return out;
+}
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("on");},2600); }
+function copyText(txt){
+  if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(txt).then(function(){return true;},function(){return fallbackCopy(txt);}); }
+  return Promise.resolve(fallbackCopy(txt));
+}
+function fallbackCopy(txt){ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); return ok; }
+function today(){ var d=new Date(); return d.getFullYear()+". "+(d.getMonth()+1)+". "+d.getDate()+"."; }
 
-    copyBtn.addEventListener("click", async () => {
-      try{
-        await navigator.clipboard.writeText(copyText.value);
-        copyBtn.textContent = "복사됨";
-        setTimeout(() => copyBtn.textContent = "요약 복사", 1000);
-      }catch(e){
-        copyText.select();
-        document.execCommand("copy");
-        copyBtn.textContent = "복사됨";
-        setTimeout(() => copyBtn.textContent = "요약 복사", 1000);
-      }
-    });
+/* =====================================================================
+   SCREENS
+   ===================================================================== */
+function show(id){
+  ["intro","quiz","report"].forEach(function(s){ $(s).classList.toggle("hide", s!==id); });
+  var mb = (id!=="quiz");
+  $("mbar").classList.toggle("on", mb);
+  document.body.classList.toggle("has-mbar", mb);
+  window.scrollTo(0,0);
+}
+function start(mode){
+  state.mode = mode; state.idx = 0; state.answers = {};
+  $("modePill").textContent = M().label;
+  $("modeDesc").textContent = M().desc + " · " + M().Q.length + "문항";
+  show("quiz"); renderQ();
+  try{ history.replaceState(null,"","#"+mode); }catch(e){}
+}
 
-    quoteBtn.addEventListener("click", () => {
-      window.open("https://tool.linkedinkorea.com/solution/", "_blank", "noopener");
-    });
+/* ---------- quiz render ---------- */
+function renderQ(){
+  var m = M(), Q = m.Q, q = Q[state.idx];
+  $("progFill").style.width = Math.round(state.idx/Q.length*100)+"%";
+  $("progNum").innerHTML = (state.idx+1)+" <span>/ "+Q.length+"</span>";
+  $("qSec").textContent = "STEP "+(q.sec+1)+" · "+m.sections[q.sec];
+  $("qTitle").textContent = q.title;
+  $("qDesc").textContent = q.desc || "";
+  $("qDesc").classList.toggle("hide", !q.desc);
+  var box = $("opts"); box.innerHTML = "";
+  box.className = "opts" + (q.opts.length<=3 && !q.multi ? " one" : "");
+  var sel = state.answers[q.id];
+  q.opts.forEach(function(o,i){
+    var on = q.multi ? (sel||[]).indexOf(i)>-1 : sel===i;
+    var b = document.createElement("button");
+    b.type="button"; b.className="opt"+(q.multi?" multi":"")+(on?" on":"");
+    b.setAttribute(q.multi?"aria-pressed":"aria-checked", on?"true":"false");
+    if(!q.multi) b.setAttribute("role","radio");
+    b.innerHTML = '<span class="mk"></span><span><b>'+esc(o.label)+'</b>'+(o.hint?'<small>'+esc(o.hint)+'</small>':'')+'</span>';
+    b.addEventListener("click", function(){ pick(q,i); });
+    box.appendChild(b);
+  });
+  $("prevBtn").disabled = state.idx===0;
+  var last = state.idx===Q.length-1;
+  $("nextBtn").innerHTML = last ? '리포트 보기 <span class="arrow">&rarr;</span>' : '다음 <span class="arrow">&rarr;</span>';
+  $("nextBtn").disabled = !isAnswered(q);
+  var mh = $("multiHint");
+  if(q.multi){ var n=(sel||[]).length; mh.textContent = n+" / "+q.max+" 선택"; mh.classList.remove("hide"); } else mh.classList.add("hide");
+  renderAside();
+}
+function pick(q,i){
+  if(q.multi){
+    var arr = (state.answers[q.id]||[]).slice(), k = arr.indexOf(i);
+    if(k>-1) arr.splice(k,1);
+    else { if(arr.length>=q.max){ toast("최대 "+q.max+"개까지 선택할 수 있습니다."); return; } arr.push(i); }
+    state.answers[q.id] = arr; renderQ();
+  } else {
+    state.answers[q.id] = i; renderQ();
+    clearTimeout(pick._t);
+    pick._t = setTimeout(function(){ if(M().Q[state.idx]===q) next(); }, 260);
+  }
+}
+function next(){
+  var Q = M().Q;
+  if(!isAnswered(Q[state.idx])) return;
+  if(state.idx===Q.length-1){
+    var miss = Q.filter(function(q){return !isAnswered(q);});
+    if(miss.length){ state.idx = Q.indexOf(miss[0]); renderQ(); toast("응답하지 않은 문항이 있습니다."); return; }
+    buildReport(); return;
+  }
+  state.idx++; renderQ();
+  var qc = document.querySelector(".qcard"); if(qc && qc.getBoundingClientRect().top<0) window.scrollTo({top:0,behavior:"smooth"});
+}
+function prev(){ if(state.idx>0){ state.idx--; renderQ(); } }
+function renderAside(){
+  var m = M(), q = m.Q[state.idx];
+  $("secList").innerHTML = m.sections.map(function(s,i){
+    var cls = i<q.sec ? "done" : i===q.sec ? "cur" : "";
+    return '<li class="'+cls+'"><i>'+(i<q.sec?"✓":(i+1))+'</i>'+esc(s)+'</li>';
+  }).join("");
+  $("liveKv").innerHTML = m.live.map(function(p){
+    var v = p[0]==="_bottleneck" ? corpBottleneck() : valOf(p[0]);
+    return '<div><span>'+p[1]+'</span><b title="'+esc(v)+'">'+esc(v)+'</b></div>';
+  }).join("");
+}
+function corpBottleneck(){
+  var any = C_Q.some(function(q){ return q.sec>0 && isAnswered(q); });
+  if(state.mode!=="corp" || !any) return "-";
+  var a = tally("s", Object.keys(C_AREAS)).pct, top = Object.keys(a).sort(function(x,y){return a[y]-a[x];})[0];
+  return a[top]>0 ? C_AREAS[top].label : "-";
+}
 
-    updateMeta();
-    renderQuestion();
-  </script>
+/* =====================================================================
+   REPORT — shared pieces
+   ===================================================================== */
+function barsHTML(areas, pct, order){
+  return '<div class="bars">'+order.map(function(k){
+    var p=pct[k], l=level(p);
+    return '<div class="bar-row"><b>'+esc(areas[k].label)+'</b><span class="lv lv-'+l+'">'+LV_TXT[l]+' · '+p+'</span><div class="bar-track"><i class="f'+l+'" data-w="'+p+'"></i></div></div>';
+  }).join("")+'</div>';
+}
+function fitHTML(p){ return '<div class="fit"><div class="bar-track"><i data-w="'+p+'" style="background:linear-gradient(90deg,#7fb6dc,var(--blue))"></i></div><b>'+p+'%</b></div>'; }
+function sec(id,num,title,sub,body){ return '<section class="sec" id="'+id+'"><div class="sec-h"><i>'+num+'</i><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+body+'</section>'; }
+function finalCTA(title,desc,tags){
+  return '<section class="final" id="s-cta"><div><span class="kicker">Next Step</span><h2>'+title+'</h2><p>'+desc+'</p><div class="svc3">'+tags.map(function(t){return '<span>'+t+'</span>';}).join("")+'</div></div>'+
+    '<div class="final-act"><a class="btn btn-gold js-inquiry" href="'+CONTACT.inquiry+'" target="_blank" rel="noopener">문의하기 <span class="arrow">&rarr;</span></a>'+
+    '<a class="btn btn-ghost" href="tel:0264054446">전화 상담 02-6405-4446</a>'+
+    '<div class="contact-line"><span>HR Point · T. <a href="tel:0264054446">'+CONTACT.tel+'</a></span><span>E. <a href="mailto:'+CONTACT.email+'">'+CONTACT.email+'</a></span><span style="font-size:12.5px;margin-top:6px">문의하기를 누르면 진단 요약이 자동 복사됩니다.<br>문의 내용에 붙여넣어 주시면 더 정확한 제안이 가능합니다.</span></div></div></section>';
+}
+function summaryBox(txt){
+  return sec("s-copy","✎","내부 공유용 요약","결재 · 보고용으로 복사해 활용하세요.",
+    '<textarea class="copybox" id="copyText" spellcheck="false" readonly></textarea><div class="copy-row"><button type="button" class="btn btn-line btn-sm" id="copyBtn">요약 복사</button><button type="button" class="btn btn-line btn-sm" id="printBtn2">PDF 저장 · 인쇄</button></div>');
+}
+function finishReport(kicker,title,kpis,toc,html,summary){
+  $("repKicker").textContent = kicker;
+  $("repTitle").innerHTML = title;
+  $("repMeta").textContent = "진단일 " + today() + " · HR Point 진단 리포트";
+  $("repKpi").innerHTML = kpis.map(function(k){ return '<div><span>'+k[0]+'</span><b title="'+esc(k[1])+'">'+esc(k[1])+'</b></div>'; }).join("");
+  $("toc").innerHTML = toc.map(function(t,i){ return '<a href="#'+t[0]+'"><i>'+(t[2]||("0"+(i+1)))+'</i>'+t[1]+'</a>'; }).join("");
+  $("repMain").innerHTML = html;
+  $("copyText").value = summary;
+  state.summary = summary;
+  $("copyBtn").onclick = function(){ copyText(summary).then(function(ok){ toast(ok?"요약이 복사되었습니다.":"복사에 실패했습니다. 직접 선택해 복사해 주세요."); }); };
+  $("printBtn2").onclick = function(){ window.print(); };
+  bindInquiry();
+  show("report");
+  requestAnimationFrame(function(){ setTimeout(function(){
+    document.querySelectorAll("#repMain .bar-track i[data-w]").forEach(function(i){ i.style.width = i.getAttribute("data-w")+"%"; });
+  },80); });
+}
+
+/* =====================================================================
+   REPORT — UNIVERSITY
+   ===================================================================== */
+function buildUniv(){
+  var areaKeys = Object.keys(U_AREAS), A = tally("s", areaKeys).pct;
+  var progKeys = Object.keys(U_PROG), P = tally("w", progKeys);
+  // 장기 프로그램 우선: 가중치 부여
+  var score = {};
+  progKeys.forEach(function(k){ var p=P.pct[k]; score[k] = Math.min(97, Math.round(U_PROG[k].long ? p*1.25+12 : p)); });
+  var ranked = progKeys.slice().sort(function(a,b){return score[b]-score[a];});
+  var longs = ranked.filter(function(k){return U_PROG[k].long;});
+  var primary = longs[0];
+  var concernsSel = chosen(U_Q.filter(function(q){return q.id==="concerns";})[0]).map(function(o){return o.val;});
+  var topAreas = U_AREA_ORDER.slice().sort(function(a,b){ return A[b]-A[a] || U_AREA_ORDER.indexOf(a)-U_AREA_ORDER.indexOf(b); }).slice(0,3);
+
+  // 커리큘럼
+  var periodOpt = chosen(U_Q.filter(function(q){return q.id==="period";})[0])[0];
+  var n = primary==="CP" ? 4 : Math.max(4, (periodOpt&&periodOpt.n)||6);
+  var areasForCurri = U_AREA_ORDER.filter(function(k){ return k!=="motiv" && A[k]>=30; });
+  ["trend","career","corp","resume","interview","global","exp"].forEach(function(k){ if(areasForCurri.length < n-1 && areasForCurri.indexOf(k)<0) areasForCurri.push(k); });
+  areasForCurri = U_AREA_ORDER.filter(function(k){ return areasForCurri.indexOf(k)>-1; }).slice(0, n-1);
+  var used = {};
+  function topicFor(k, skip){ var list=TOPICS[k]||[]; for(var i=0;i<list.length;i++){ if(!used[list[i][0]]){ if(skip){skip--;continue;} used[list[i][0]]=1; return list[i]; } } return list[0]; }
+  var unit = primary==="CP" ? "세션" : primary==="MJ" ? "회차" : "주차";
+  var rows = areasForCurri.map(function(k,i){
+    var t = topicFor(k);
+    var how = {trend:"강의 · 트렌드 리포트",career:"직무 탐색 워크숍",corp:"기업분석 실습 · 과제",exp:"경력 로드맵 설계",resume:"작성 실습 · 첨삭",interview:"모의면접 · 피드백",global:"LinkedIn 프로필 실습"}[k];
+    return [ (i+1)+unit, U_AREAS[k].label, t[0], how ];
+  });
+  rows.push([ n+unit, "성과 정리", "1:1 피드백 · 사후 진단 리포트", "개인별 결과 리포트" ]);
+  var curri = '<table class="curri"><thead><tr><th>회차</th><th>주제</th><th>연계 특강</th></tr></thead><tbody>'+
+    rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td><b>'+esc(r[1])+'</b><span>'+esc(r[3])+'</span></td><td><span>'+esc(r[2])+'</span></td></tr>'; }).join("")+'</tbody></table>';
+
+  // 추천 특강 주제 (상위 고민 영역 → 홈페이지 특강 주제)
+  used = {};
+  var tps = [];
+  topAreas.forEach(function(k){ [0,1].forEach(function(){ var t=topicFor(k); if(t && tps.length<6) tps.push({area:k, t:t}); }); });
+  if(score.ST>=50){ tps.pop(); tps.push({area:"staff", t:TOPICS.staff[0]}); }
+  var topicsHTML = '<div class="topics">'+tps.map(function(x){
+    var lbl = x.area==="staff" ? "교수 · 교직원" : U_AREAS[x.area].label;
+    return '<a class="tp" href="'+LINK[x.t[2]]+'" target="_blank" rel="noopener"><span class="tp-c">'+esc(lbl)+' 고민 해결</span><b>'+esc(x.t[0])+'</b><span>'+esc(x.t[1])+'</span><span class="tp-l">특강 자세히 보기 &rarr;</span></a>';
+  }).join("")+'</div>';
+
+  // 고민 TOP3
+  var quotes = '<div class="quotes">'+topAreas.map(function(k,i){
+    var t = TOPICS[k][0];
+    return '<div class="qt"><span class="rk-n">CONCERN 0'+(i+1)+' · '+esc(U_AREAS[k].label)+' '+A[k]+'점</span><blockquote>'+esc(U_AREAS[k].quote)+'</blockquote><p>'+esc(U_AREAS[k].insight)+'</p><div class="to">추천 교육 &rarr; '+esc(t[0])+'</div></div>';
+  }).join("")+'</div>';
+
+  var pp = U_PROG[primary];
+  var why = [];
+  U_Q.forEach(function(q){ chosen(q).forEach(function(o){ if(((o.w||{})[primary]||0)>=2) why.push(q.short+": "+o.val); }); });
+  var feature = '<div class="feature"><span class="badge">최우선 추천 · 장기 프로그램</span><h3>'+esc(pp.name)+'</h3><div class="sub">'+esc(pp.sub)+' · 적합도 '+score[primary]+'%</div><p class="d">'+esc(pp.desc)+'</p>'+
+    (why.length?'<div class="why">'+why.slice(0,5).map(function(w){return '<span>'+esc(w)+'</span>';}).join("")+'</div>':'')+
+    '<div class="feature-cols"><div class="fbox"><h4>프로그램 특징</h4><ul>'+pp.feats.map(function(f){return '<li>'+esc(f)+'</li>';}).join("")+'</ul></div>'+
+    '<div class="fbox"><h4>기대 효과</h4><ul><li>학생 핵심 고민('+topAreas.map(function(k){return U_AREAS[k].label;}).join(", ")+') 단계별 해소</li><li>회차별 과제 · 피드백으로 실제 지원서 · 면접 역량 완성</li><li>사전 · 사후 진단으로 교육 성과를 정량 보고</li></ul></div></div>'+
+    curri+
+    '<div class="acts"><a class="btn btn-gold js-inquiry" href="'+CONTACT.inquiry+'" target="_blank" rel="noopener">이 프로그램 문의하기 <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="'+pp.link+'" target="_blank" rel="noopener">프로그램 자세히 보기</a></div></div>';
+
+  // 전체 추천 프로그램
+  var rank = '<div class="rank">'+ranked.map(function(k,i){
+    var p=U_PROG[k];
+    return '<div class="rk'+(i<3?' top3':'')+'"><div class="n">'+(i+1)+'</div><div><h4>'+esc(p.name)+'<small>'+esc(p.sub)+'</small></h4><p>'+esc(p.desc)+'</p><div class="tags"><span class="tag b">'+p.cat+'</span>'+(p.long?'<span class="tag">장기 프로그램</span>':'')+(k===primary?'<span class="tag n">최우선</span>':'')+'</div></div>'+fitHTML(score[k])+'</div>';
+  }).join("")+'</div>';
+
+  // 로드맵
+  var second = longs[1];
+  var road = '<div class="road">'+
+    rd("1학기","관심 · 동기 부여",[ "주제별 특강: "+tps[0].t[0], tps[1]?("주제별 특강: "+tps[1].t[0]):"진로 · 직무 특강", "학생 고민 사전 진단" ])+
+    rd("여름방학","집중 역량 강화",[ U_PROG[primary==="MJ"?(second||"OC"):primary].name+" 운영", "지원서 · 면접 실전 트레이닝", score.CS>=40?"1:1 취업 컨설팅 병행":"조별 코칭 · 피드백" ])+
+    rd("2학기","전공 · 실전 연계",[ (primary==="MJ"||score.MJ>=50)?"학과별 특화교육":"온라인 취업캠프 시즌 2", "기업분석 · 직무분석 특강", score.ST>=40?"교수 · 교직원 취업지도 워크숍":"현직자 · 글로벌 멘토 연계" ])+
+    rd("겨울방학","성과 관리 · 확장",[ "졸업예정자 · 졸업생 온라인 캠프", "사후 진단 · 성과 리포트", score.UB>=40?"대학 LinkedIn 페이지 · 동문 네트워크 활성화":"LinkedIn 글로벌 취업전략 특강" ])+'</div>';
+
+  var areaOrder = U_AREA_ORDER.slice().sort(function(a,b){return A[b]-A[a];});
+  var overview = '<p class="lead"><b>'+esc(valOf("univType"))+'</b> · <b>'+esc(valOf("target"))+'</b> · <b>'+esc(valOf("field"))+'</b> 학생을 대상으로 진단한 결과, 학생들의 가장 큰 고민은 <b>'+topAreas.map(function(k){return U_AREAS[k].label;}).join(", ")+'</b> 영역으로 나타났습니다. 단발성 특강만으로는 이 고민을 해소하기 어렵기 때문에, <b>'+esc(pp.name)+'</b> 중심으로 특강 · 컨설팅을 연계한 단계형 운영을 권장합니다.</p>'+barsHTML(U_AREAS, A, areaOrder)+
+    '<div class="callout">점수가 높을수록 학생들이 해당 영역에서 더 큰 어려움을 겪고 있다는 의미입니다. ‘주의’ 이상 영역은 교육 과정에 반드시 포함하는 것을 권장합니다.</div>';
+
+  var html =
+    sec("s-1","01","학생 고민 진단","응답 결과를 8개 영역으로 점수화했습니다.", overview) +
+    sec("s-2","02","학생들의 핵심 고민 TOP 3","학생들이 실제로 하는 말과 그에 맞는 교육 방향입니다.", quotes) +
+    sec("s-3","03","최우선 추천 프로그램","학생 고민을 단계적으로 해소하는 장기 프로그램을 우선 추천합니다.", feature) +
+    sec("s-4","04","추천 특강 주제","HR Point 특강 프로그램 중 핵심 고민과 연결되는 주제입니다.", topicsHTML) +
+    sec("s-5","05","전체 추천 프로그램","교육 · 컨설팅 · 브랜딩 운영대행을 적합도 순으로 정리했습니다.", rank) +
+    sec("s-6","06","연간 운영 로드맵 제안","학기 · 방학 일정에 맞춘 단계형 운영 예시입니다.", road) +
+    summaryBox() +
+    finalCTA("학생들의 고민에 맞춘 교육,<br>HR Point가 설계해 드립니다.","진단 결과를 바탕으로 대상 · 일정 · 예산에 맞는 커리큘럼과 제안서를 보내드립니다. 특강 1회부터 연간 로드맵까지 상담 가능합니다.",["온라인 취업캠프","주제별 특강","학과별 특화교육","1:1 컨설팅","대학 LinkedIn 브랜딩"]) +
+    '<p class="disclaimer">본 리포트는 응답 내용을 바탕으로 한 참고용 진단 결과입니다. 실제 제안은 대상 인원, 학년, 일정, 운영 방식에 따라 달라질 수 있습니다.</p>';
+
+  var summary = "[HR Point 대학 취업교육 진단 리포트] "+today()+"\n\n"+
+    "■ 기본 정보\n- 대학 유형: "+valOf("univType")+"\n- 교육 대상: "+valOf("target")+"\n- 전공 계열: "+valOf("field")+"\n- 선호 방식: "+valOf("format")+" / 운영 기간: "+valOf("period")+"\n- 핵심 목표: "+valOf("goal")+"\n\n"+
+    "■ 학생 고민 (선택): "+(concernsSel.join(", ")||"-")+"\n"+
+    "■ 핵심 고민 TOP 3\n"+topAreas.map(function(k,i){return (i+1)+". "+U_AREAS[k].label+" ("+A[k]+"점)";}).join("\n")+"\n\n"+
+    "■ 최우선 추천 프로그램: "+pp.name+" ("+pp.sub+")\n"+rows.map(function(r){return "  - "+r[0]+" "+r[1]+" | "+r[2];}).join("\n")+"\n\n"+
+    "■ 추천 특강 주제\n"+tps.map(function(x){return "  - "+x.t[0]+" ("+x.t[1]+")";}).join("\n")+"\n\n"+
+    "■ 전체 추천 프로그램\n"+ranked.map(function(k,i){return "  "+(i+1)+". "+U_PROG[k].name+" ["+U_PROG[k].cat+"] 적합도 "+score[k]+"%";}).join("\n")+"\n\n"+
+    "문의: HR Point / T. "+CONTACT.tel+" / "+CONTACT.email+"\n"+CONTACT.inquiry;
+
+  finishReport("University Report","대학 취업 · 커리어 교육<br>진단 리포트",
+    [["대학 유형",valOf("univType")],["교육 대상",valOf("target")],["핵심 고민",U_AREAS[topAreas[0]].label],["최우선 추천",pp.name]],
+    [["s-1","학생 고민 진단"],["s-2","핵심 고민 TOP 3"],["s-3","최우선 추천 프로그램"],["s-4","추천 특강 주제"],["s-5","전체 추천 프로그램"],["s-6","연간 운영 로드맵"],["s-copy","공유용 요약","✎"],["s-cta","상담 문의","→"]],
+    html, summary);
+}
+function rd(when,title,items){ return '<div class="rd"><small>'+when+'</small><h4>'+title+'</h4><ul>'+items.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul></div>'; }
+
+/* =====================================================================
+   REPORT — COMPANY
+   ===================================================================== */
+function buildCorp(){
+  var areaKeys = Object.keys(C_AREAS), A = tally("s", areaKeys).pct;
+  var solKeys = Object.keys(SOL), S = tally("w", solKeys);
+  var svcKeys = Object.keys(SVC), V = tally("w", svcKeys);
+  var sol = solKeys.slice().sort(function(a,b){ return S.raw[b]-S.raw[a]; });
+  var svc = svcKeys.slice().sort(function(a,b){ return V.pct[b]-V.pct[a]; });
+  var svcFit = {}; svcKeys.forEach(function(k){ svcFit[k] = Math.min(97, Math.round(V.pct[k]*1.15+10)); });
+  var areaOrder = areaKeys.slice().sort(function(a,b){return A[b]-A[a];});
+  var bottleneck = C_AREAS[areaOrder[0]].label;
+  var painKeys = areaOrder.filter(function(k){return A[k]>=45;});
+  if(painKeys.length<2) painKeys = areaOrder.slice(0,2);
+  painKeys = painKeys.slice(0,4);
+
+  var primary=sol[0], secondary=sol[1], tertiary=sol[2];
+  var top3 = sol.slice(0,3);
+  var combo;
+  if(primary==="R" && top3.indexOf("A")>-1) combo="핵심 후보자 직접 소싱이 중요한 상황입니다. Recruiter를 중심으로 운영하고, 검토 속도 병목이 있다면 AI Hiring Assistant를 함께 검토하는 구성이 적합합니다.";
+  else if(primary==="J" && top3.indexOf("L")>-1) combo="지원자 유입 확대와 브랜딩 개선이 함께 필요한 상황입니다. Job Slot으로 공고 노출을 확보하고 Life Page 또는 기업Page 운영대행을 결합하는 구성이 효과적입니다.";
+  else if(primary==="M") combo="희소 인재군 또는 특정 산업군에 대한 시장 맵핑이 중요한 상황입니다. 서치펌 활용 매핑서비스로 타깃 인재 구조를 먼저 정리한 뒤 Recruiter 또는 LTI와 연계하는 구성이 적합합니다.";
+  else if(primary==="P") combo="LinkedIn 기업 Page의 운영 체계 자체가 중요한 과제입니다. 기업Page 운영대행으로 콘텐츠 · 운영 구조를 먼저 세우고, 이후 Life Page나 Job Slot과 연계하는 방식이 적합합니다.";
+  else if(primary==="T") combo="시장 및 경쟁사 분석이 선행되어야 하는 상황입니다. LTI로 전략을 정리하고 Recruiter 또는 서치펌 활용 매핑서비스와 연결하는 접근이 적합합니다.";
+  else combo=SOL[primary].name+" 중심으로 시작하되, "+SOL[secondary].name+" 솔루션을 함께 검토하는 조합이 적합합니다.";
+
+  var ts = SVC[svc[0]];
+  var reasons = contributors(svc[0], 3).slice(0,5);
+  var feature = '<div class="feature"><span class="badge">HR Point 최우선 제안 · '+ts.cat+'</span><h3>'+esc(ts.name)+'</h3><div class="sub">적합도 '+svcFit[svc[0]]+'% · '+esc(ts.outcome)+'</div><p class="d">'+esc(ts.desc)+' LinkedIn 솔루션은 도입보다 <b style="color:#fff">운영 역량과 브랜드 기반</b>이 성과를 좌우합니다. 진단 결과 귀사는 아래 응답을 근거로 '+ts.cat+' 지원이 가장 시급합니다.</p>'+
+    (reasons.length?'<div class="why">'+reasons.map(function(w){return '<span>'+esc(w)+'</span>';}).join("")+'</div>':'')+
+    '<div class="feature-cols"><div class="fbox"><h4>제공 내용</h4><ul>'+ts.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul></div><div class="fbox"><h4>함께 진행하면 좋은 지원</h4><ul>'+
+      svc.slice(1).map(function(k){return '<li>'+esc(SVC[k].cat)+' — '+esc(SVC[k].name)+' (적합도 '+svcFit[k]+'%)</li>';}).join("")+'<li>LinkedIn 솔루션: '+esc(SOL[primary].name)+' 중심 조합</li></ul></div></div>'+
+    '<div class="acts"><a class="btn btn-gold js-inquiry" href="'+CONTACT.inquiry+'" target="_blank" rel="noopener">'+ts.cat+' 상담 문의 <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="'+ts.link+'" target="_blank" rel="noopener">서비스 자세히 보기</a></div></div>';
+  var svcCards = '<div class="svc-grid">'+svc.map(function(k,i){
+    var s=SVC[k];
+    return '<div class="svc'+(i===0?' top':'')+'"><span class="cat">0'+(i+1)+' · '+s.cat+(i===0?' · 최우선':'')+'</span><h4>'+esc(s.name)+'</h4><p>'+esc(s.desc)+'</p><ul>'+s.items.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+fitHTML(svcFit[k])+'<a class="more" href="'+s.link+'" target="_blank" rel="noopener">자세히 보기 &rarr;</a></div>';
+  }).join("")+'</div>';
+
+  var pains = '<ul class="pains">'+painKeys.map(function(k,i){
+    return '<li><i>'+(i+1)+'</i><div><b>'+esc(C_AREAS[k].pain)+'</b><span>'+esc(C_AREAS[k].sub)+' (진단 점수 '+A[k]+')</span></div></li>';
+  }).join("")+'</ul><div class="callout">아래 결과를 신중히 검토하시고, 경쟁사에 뒤지지 않는 우수 인재를 확보하세요.</div>';
+
+  var rank = '<div class="rank">'+sol.map(function(k,i){
+    var p = Math.round(S.raw[k]/(S.max[k]||1)*100);
+    return '<div class="rk'+(i<3?' top3':'')+'"><div class="n">'+(i+1)+'</div><div><h4>'+esc(SOL[k].name)+'<small>'+esc(SOL[k].short)+'</small></h4><p>'+esc(SOL[k].desc)+'</p><div class="tags">'+(i<3?'<span class="tag n">우선 추천</span>':'')+'<span class="tag b">점수 '+S.raw[k]+'</span></div></div>'+fitHTML(p)+'</div>';
+  }).join("")+'</div><div class="callout" style="margin-top:16px"><b>권장 조합</b> — '+esc(combo)+'</div>';
+
+  var phase = {
+    C:["진단 · 설계","채용 브랜딩 진단 · 인재 페르소나","EVP · 채용 메시지 설계","솔루션 조합 · 예산 설계"],
+    E:["역량 내재화","채용담당자 LinkedIn 활용 교육","소싱 · InMail 실습 워크숍","임직원 앰배서더 교육"],
+    O:["브랜드 운영","기업페이지 구축 · 최적화","월간 콘텐츠 운영대행","성과 리포트 · 개선"]
+  };
+  var road = '<div class="road three">'+["C","E","O"].map(function(k,i){
+    var ph = phase[k], items = ph.slice(1);
+    if(i===0) items = items.concat(["1차 솔루션 도입: "+SOL[primary].name]);
+    if(i===1 && secondary) items = items.concat(["2차 보완: "+SOL[secondary].name]);
+    if(i===2 && tertiary) items = items.concat(["3차 확장: "+SOL[tertiary].name]);
+    return rd((i+1)+"단계 · "+["0~1개월","1~3개월","3개월~"][i]+(k===svc[0]?" · ★ 최우선":""), SVC[k].cat+" — "+ph[0], items);
+  }).join("")+'</div>';
+
+  var picks = '<div class="picks">'+
+    pk("기본조합","자체적으로 기업 브랜딩을 운영하면서 직접 소싱과 공고 운영을 병행하는 가장 보편적인 구성입니다.",["기업Page 직접운영","Recruiter 1개","Job Slot 3개","담당자 활용 교육"])+
+    pk("확장조합","채용 규모가 커지고 브랜딩 운영 리소스가 부족할 때 많이 검토하는 단계입니다.",["기업Page 전문운영대행","Recruiter 2개","Job Slot 5개","채용 브랜딩 컨설팅"])+
+    pk("고도화조합","경쟁사 대비 브랜딩 우위를 만들고 타깃 광고와 팔로워 확대까지 강화하는 상위 단계입니다.",["기업Page 전문운영대행","Recruiter 2개+","Job Slot 5개+","Life Page","타깃 광고","팔로워 확대"])+'</div>';
+
+  var overview = '<p class="lead">기업 규모 <b>'+esc(valOf("companySize"))+'</b>, 연 채용 규모 <b>'+esc(valOf("hireVolume"))+'</b>, 채용 목적 <b>'+esc(valOf("goal"))+'</b>을 기준으로 소싱 · 공고 운영 · 선별 · 브랜딩 · 시장 인사이트 · 내부 역량까지 6개 영역을 종합 진단했습니다. 현재 핵심 병목은 <b>'+esc(bottleneck)+'</b> 영역이며, 솔루션 도입과 함께 <b>'+esc(ts.cat)+'</b> 지원이 우선 필요합니다.</p>'+barsHTML(C_AREAS, A, areaOrder);
+
+  var html =
+    sec("s-1","01","진단 요약","6개 영역 병목 점수 — 점수가 높을수록 개선이 시급합니다.", overview) +
+    sec("s-2","02","우리 회사의 문제점","진단 점수가 높은 영역을 중심으로 정리했습니다.", pains) +
+    sec("s-3","03","HR Point 맞춤 제안","교육 · 컨설팅 · 브랜딩 운영대행 중 귀사에 가장 필요한 지원입니다.", feature + svcCards) +
+    sec("s-4","04","LinkedIn 솔루션 추천 우선순위","응답 기반 7개 솔루션 적합도입니다.", rank) +
+    sec("s-5","05","실행 로드맵","HR Point 지원과 솔루션 도입을 단계별로 연결했습니다.", road) +
+    sec("s-6","06","경쟁사 Pick","유사 기업들이 실제로 많이 선택하는 조합입니다.", picks) +
+    summaryBox() +
+    finalCTA("진단 결과에 맞춘 실행안,<br>HR Point와 함께 설계하세요.","LinkedIn 공식파트너 경력 7년의 노하우로 솔루션 조합부터 담당자 교육, 채용 브랜딩 컨설팅, 기업페이지 운영대행까지 맞춤 제안해 드립니다.",["교육","컨설팅","브랜딩 운영대행","LinkedIn 솔루션"]) +
+    '<p class="disclaimer">본 리포트는 응답 내용을 바탕으로 한 참고용 진단 결과입니다. 실제 제안은 직무 수, 지역, 채용 시급도, 시장 난이도, 운영 리소스에 따라 달라질 수 있습니다.</p>';
+
+  var summary = "[HR Point 기업 채용·브랜딩 진단 리포트] "+today()+"\n\n"+
+    "■ 기본 정보\n- 기업 규모: "+valOf("companySize")+"\n- 연 채용 규모: "+valOf("hireVolume")+"\n- 채용 목적: "+valOf("goal")+"\n- 핵심 병목: "+bottleneck+"\n\n"+
+    "■ 우리 회사의 문제점\n"+painKeys.map(function(k){return "- "+C_AREAS[k].pain;}).join("\n")+"\n\n"+
+    "■ HR Point 맞춤 제안\n"+svc.map(function(k,i){return "  "+(i+1)+". ["+SVC[k].cat+"] "+SVC[k].name+" - 적합도 "+svcFit[k]+"%";}).join("\n")+"\n\n"+
+    "■ LinkedIn 솔루션 우선순위\n"+sol.slice(0,5).map(function(k,i){return "  "+(i+1)+". "+SOL[k].name+" ("+SOL[k].short+")";}).join("\n")+"\n- 권장 조합: "+combo+"\n\n"+
+    "■ 경쟁사 Pick\n  1) 기본조합: 기업Page 직접운영 + Recruiter 1개 + Job Slot 3개\n  2) 확장조합: 기업Page 전문운영대행 + Recruiter 2개 + Job Slot 5개\n  3) 고도화조합: 기업Page 전문운영대행 + Recruiter 2개+ + Job Slot 5개+ + Life Page + 타깃 광고 + 팔로워 확대\n\n"+
+    "문의: HR Point / T. "+CONTACT.tel+" / "+CONTACT.email+"\n"+CONTACT.inquiry;
+
+  finishReport("Company Report","기업 채용 · 브랜딩<br>진단 리포트",
+    [["기업 규모",valOf("companySize")],["연 채용 규모",valOf("hireVolume")],["핵심 병목",bottleneck],["최우선 제안",ts.cat]],
+    [["s-1","진단 요약"],["s-2","우리 회사의 문제점"],["s-3","HR Point 맞춤 제안"],["s-4","LinkedIn 솔루션"],["s-5","실행 로드맵"],["s-6","경쟁사 Pick"],["s-copy","공유용 요약","✎"],["s-cta","상담 문의","→"]],
+    html, summary);
+}
+function pk(t,d,chips){ return '<div class="pk"><h4>'+t+'</h4><p>'+d+'</p><div class="chips">'+chips.map(function(c,i){return '<span class="chip'+(i===0?' hl':'')+'">'+esc(c)+'</span>';}).join("")+'</div></div>'; }
+
+function buildReport(){ if(state.mode==="univ") buildUniv(); else buildCorp(); }
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+function bindInquiry(){
+  document.querySelectorAll(".js-inquiry").forEach(function(a){
+    if(a._b) return; a._b = 1;
+    a.addEventListener("click", function(){ if(state.summary){ copyText(state.summary).then(function(ok){ if(ok) toast("진단 요약이 복사되었습니다. 문의 내용에 붙여넣어 주세요."); }); } });
+  });
+}
+document.querySelectorAll(".choice").forEach(function(b){ b.addEventListener("click", function(){ start(b.getAttribute("data-mode")); }); });
+$("nextBtn").addEventListener("click", next);
+$("prevBtn").addEventListener("click", prev);
+$("homeBtn").addEventListener("click", function(){ if(confirm("처음 화면으로 돌아갈까요? 응답 내용이 초기화됩니다.")){ state.summary=null; show("intro"); try{history.replaceState(null,"",location.pathname);}catch(e){} } });
+$("restartBtn").addEventListener("click", function(){ state.summary=null; show("intro"); try{history.replaceState(null,"",location.pathname);}catch(e){} });
+$("printBtn").addEventListener("click", function(){ window.print(); });
+document.addEventListener("keydown", function(e){
+  if($("quiz").classList.contains("hide")) return;
+  var ae = document.activeElement, onCtl = ae && (ae.tagName==="BUTTON" || ae.tagName==="A");
+  if(e.key==="ArrowRight"||(e.key==="Enter" && !onCtl)) next();
+  else if(e.key==="ArrowLeft") prev();
+});
+$("year").textContent = new Date().getFullYear();
+bindInquiry();
+var h = (location.hash||"").replace("#","");
+if(h==="univ"||h==="corp") start(h); else show("intro");
+})();
+</script>
 </body>
 </html>
